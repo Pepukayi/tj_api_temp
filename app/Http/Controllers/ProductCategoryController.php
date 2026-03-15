@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\ProductCategory;
+use App\Models\Product;
+use App\Http\Requests\StoreProductCategoryRequest;
+use App\Http\Requests\UpdateProductCategoryRequest;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
+
+class ProductCategoryController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(): JsonResponse
+    {
+        Log::debug(__METHOD__ . ' bof');
+        $categories = ProductCategory::with('parent')->paginate(25);
+
+        Log::debug(__METHOD__ . ' eof');
+        return response()->json($categories);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreProductCategoryRequest $request): JsonResponse
+    {
+        Log::debug(__METHOD__ . ' - storing new category', $request->validated());
+
+        $category = ProductCategory::create($request->validated());
+
+        Log::debug(__METHOD__ . ' - stored', ['category_id' => $category->id]);
+
+        return response()->json($category, 201);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(ProductCategory $productCategory): JsonResponse
+    {
+        Log::debug(__METHOD__ . ' - loading category', ['category_id' => $productCategory->id]);
+
+        $productCategory->load(['parent', 'children']);
+
+        Log::debug(__METHOD__ . ' - loaded', ['category_id' => $productCategory->id]);
+
+        return response()->json($productCategory);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateProductCategoryRequest $request, ProductCategory $productCategory): JsonResponse
+    {
+        $data = $request->validated();
+
+        Log::debug(__METHOD__ . ' - updating category', ['category_id' => $productCategory->id, 'data' => $data]);
+
+        if (isset($data['parent_category_id']) && $data['parent_category_id'] == $productCategory->id) {
+            return response()->json(['error' => 'Category cannot be its own parent'], 422);
+        }
+
+        $productCategory->update($data);
+
+        Log::debug(__METHOD__ . ' - updated', ['category_id' => $productCategory->id]);
+
+        return response()->json($productCategory);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(ProductCategory $productCategory): JsonResponse
+    {
+        Log::debug(__METHOD__ . ' - deleting category', ['category_id' => $productCategory->id]);
+
+        if ($productCategory->children()->exists()) {
+            return response()->json(['error' => 'Cannot delete category that has child categories'], 422);
+        }
+
+        if (Product::where('category_id', $productCategory->id)->exists()) {
+            return response()->json(['error' => 'Cannot delete category that has associated products'], 422);
+        }
+
+        $productCategory->delete();
+
+        Log::debug(__METHOD__ . ' - deleted', ['category_id' => $productCategory->id]);
+
+        return response()->json(['message' => 'Product category deleted successfully']);
+    }
+}

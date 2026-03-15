@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: TJTrading API
+  version: 1.0.0
+  description: API for warehouse, inventory, invoices, and store integration.
+servers:
+  - url: /api
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /auth/register:
+    post:
+      summary: Register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+      responses:
+        '201':
+          description: Created
+  /auth/login:
+    post:
+      summary: Login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: OK (returns token & 2FA required flag)
+  /warehouses:
+    get:
+      summary: List warehouses
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Create warehouse
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Created
+  /products:
+    get:
+      summary: List products
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+  /inventory:
+    get:
+      summary: Inventory list
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+  /invoices:
+    get:
+      summary: List invoices
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    UserCreate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
