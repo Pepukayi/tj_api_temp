@@ -27,7 +27,7 @@ return new class extends Migration {
             $table->timestamps();
             $table->text('source_system');
             $table->text('source_product_key');
-
+            $table->json('images')->nullable(); // Stores an array of image filenames (e.g., S3 paths)
             $table->foreign('category_id')->references('id')->on('product_categories');
         });
     }

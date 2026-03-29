@@ -28,6 +28,7 @@ class Product extends Model
         'is_active',
         'source_system',
         'source_product_key',
+        'images', 
     ];
 
     protected $casts = [
@@ -37,6 +38,7 @@ class Product extends Model
         'tax_rate' => 'decimal:3',
         'standard_cost' => 'decimal:4',
         'list_price' => 'decimal:2',
+        'images' => 'array',
     ];
 
     public function category(): BelongsTo

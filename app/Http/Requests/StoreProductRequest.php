@@ -41,6 +41,11 @@ class StoreProductRequest extends FormRequest
             'is_active' => 'boolean',
             'source_system' => 'required|string',
             'source_product_key' => 'required|string',
+            // Add your existing product fields here (e.g., name, description, etc.)
+            'image_1' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image_2' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image_3' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'image_4' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
     }
 
