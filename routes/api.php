@@ -47,6 +47,8 @@ use App\Http\Controllers\ProductCategoryController;
 // // Fortify 2FA endpoints (verify/confirm are handled by Fortify controllers)
 // Route::post('auth/2fa/verify', [FortifyTwoFactorController::class, 'store']);
 
+Route::apiResource('products', ProductController::class);
+
 Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::get('user', fn($r) => $r->user());
@@ -55,7 +57,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     // Route::post('2fa/recovery', [TwoFactorController::class, 'recoveryCodes']);
 
     // Route::apiResource('warehouses', WarehouseController::class);
-    Route::apiResource('products', ProductController::class);
+    
     Route::apiResource('product-categories', ProductCategoryController::class);
     // Route::get('inventory', [InventoryController::class, 'index']);
     // Route::post('inventory/adjust', [InventoryController::class, 'adjust']);
