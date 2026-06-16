@@ -22,9 +22,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::get('user', fn($r) => $r->user());
 
-    Route::apiResource('products', ProductController::class)->except(['index', 'show']);
+    Route::apiResource('products', ProductController::class)->except(['index', 'show', 'update']);
 
-    // Route::match(['PUT', 'POST'], 'products/{product}', [ProductController::class, 'update']);
+    Route::match(['PUT', 'POST'], 'products/{product}', [ProductController::class, 'update']);
 
     // Route::apiResource('warehouses', WarehouseController::class);
     
