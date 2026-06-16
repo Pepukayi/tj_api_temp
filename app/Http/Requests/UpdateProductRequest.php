@@ -24,10 +24,10 @@ class UpdateProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'product_code' => 'sometimes|required|string|unique:products,product_code,' . $this->route('product'),
+            'product_code' => 'sometimes|required|string|unique:products,product_code',
             'product_name' => 'sometimes|required|string',
             'barcode' => 'nullable|string',
-            'sku' => 'sometimes|required|string|unique:products,sku,' . $this->route('product'),
+            'sku' => 'sometimes|required|string|unique:products,sku',
             'category_id' => 'sometimes|required|exists:product_categories,id',
             'brand' => 'nullable|string',
             'unit_of_measure' => 'nullable|string',
