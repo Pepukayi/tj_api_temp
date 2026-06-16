@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use App\Models\Document;
 use App\Http\Requests\StoreProductRequest;
@@ -25,7 +26,7 @@ class ProductController extends Controller
 
         Log::debug(__METHOD__ . ' - listed products', ['count' => $products->count()]);
 
-        return response()->json($products);
+        return ProductResource::collection($products)->response();
     }
 
     /**
@@ -68,7 +69,7 @@ class ProductController extends Controller
 
         Log::debug(__METHOD__ . ' - created product', ['product_id' => $product->id]);
 
-        return response()->json($product, 201);
+        return (new ProductResource($product->refresh()))->response()->setStatusCode(201);
     }
 
     /**
@@ -82,14 +83,16 @@ class ProductController extends Controller
 
         Log::debug(__METHOD__ . ' - loaded product', ['product_id' => $product->id]);
 
-        return response()->json($product);
+        return (new ProductResource($product))->response();
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateProductRequest $request, Product $product): JsonResponse
+    public function update(UpdateProductRequest $request, $id): JsonResponse
     {
+        $product = Product::findOrFail($id);
+
         $data = $request->validated();
         Log::debug(__METHOD__ . ' - updating product', ['product_id' => $product->id, 'data' => $data]);
 
@@ -97,7 +100,7 @@ class ProductController extends Controller
 
         Log::debug(__METHOD__ . ' - updated product', ['product_id' => $product->id]);
 
-        return response()->json($product);
+        return (new ProductResource($product))->response();
     }
 
     /**
