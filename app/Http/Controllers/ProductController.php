@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use App\Models\Document;
 use App\Http\Requests\StoreProductRequest;
@@ -25,7 +26,7 @@ class ProductController extends Controller
 
         Log::debug(__METHOD__ . ' - listed products', ['count' => $products->count()]);
 
-        return response()->json($products);
+        return ProductResource::collection($products)->response();
     }
 
     /**
@@ -38,37 +39,37 @@ class ProductController extends Controller
 
         $product = Product::create($validated);
 
-// Handle image uploads (up to 4 named fields)
-    $images = [];
-    $imageFields = ['image_1', 'image_2', 'image_3', 'image_4'];
-    foreach ($imageFields as $field) {
-        if ($request->hasFile($field)) {
-            $image = $request->file($field);
-            // Upload to S3 and get filename
-            $filename = $this->writeToDisk($image, $product->id);
+        // Handle image uploads (up to 4 named fields)
+        $images = [];
+        $imageFields = ['image_1', 'image_2', 'image_3', 'image_4'];
+        foreach ($imageFields as $field) {
+            if ($request->hasFile($field)) {
+                $image = $request->file($field);
+                // Upload to S3 and get filename
+                $filename = $this->writeToDisk($image, $product->id);
 
-            if (!$filename) {
-                Log::error(__METHOD__ . ' - failed to upload image', ['field' => $field, 'product_id' => $product->id]);
-                continue; // Skip saving document metadata if upload failed
+                if (!$filename) {
+                    Log::error(__METHOD__ . ' - failed to upload image', ['field' => $field, 'product_id' => $product->id]);
+                    continue; // Skip saving document metadata if upload failed
+                }
+
+                // Save document metadata to DB
+                $this->saveDocument($filename, $product->id, 'Product', $image, 'image');
+
+                // Collect filename for product's images array
+                $images[] = $filename;
             }
-            
-            // Save document metadata to DB
-            $this->saveDocument($filename, $product->id, 'Product', $image, 'image');
-            
-            // Collect filename for product's images array
-            $images[] = $filename;
         }
-    }
-    
-    // Update product with images array (only if any images were uploaded)
-    if (!empty($images)) {
-        Log::debug(__METHOD__ . ' - updating product with images', ['product_id' => $product->id, 'images' => $images]);
-        $product->update(['images' => $images]);
-    }
+
+        // Update product with images array (only if any images were uploaded)
+        if (!empty($images)) {
+            Log::debug(__METHOD__ . ' - updating product with images', ['product_id' => $product->id, 'images' => $images]);
+            $product->update(['images' => $images]);
+        }
 
         Log::debug(__METHOD__ . ' - created product', ['product_id' => $product->id]);
 
-        return response()->json($product, 201);
+        return (new ProductResource($product->refresh()))->response()->setStatusCode(201);
     }
 
     /**
@@ -82,22 +83,52 @@ class ProductController extends Controller
 
         Log::debug(__METHOD__ . ' - loaded product', ['product_id' => $product->id]);
 
-        return response()->json($product);
+        return (new ProductResource($product))->response();
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateProductRequest $request, Product $product): JsonResponse
+    public function update(UpdateProductRequest $request, $id): JsonResponse
     {
+        $product = Product::findOrFail($id);
+
         $data = $request->validated();
         Log::debug(__METHOD__ . ' - updating product', ['product_id' => $product->id, 'data' => $data]);
 
         $product->update($data);
 
+        // Handle image uploads (up to 4 named fields)
+        $images = [];
+        $imageFields = ['image_1', 'image_2', 'image_3', 'image_4'];
+        foreach ($imageFields as $field) {
+            if ($request->hasFile($field)) {
+                $image = $request->file($field);
+                // Upload to S3 and get filename
+                $filename = $this->writeToDisk($image, $product->id);
+
+                if (!$filename) {
+                    Log::error(__METHOD__ . ' - failed to upload image', ['field' => $field, 'product_id' => $product->id]);
+                    continue; // Skip saving document metadata if upload failed
+                }
+
+                // Save document metadata to DB
+                $this->saveDocument($filename, $product->id, 'Product', $image, 'image');
+
+                // Collect filename for product's images array
+                $images[] = $filename;
+            }
+        }
+
+        // Update product with images array (only if any images were uploaded)
+        if (!empty($images)) {
+            Log::debug(__METHOD__ . ' - updating product with images', ['product_id' => $product->id, 'images' => $images]);
+            $product->update(['images' => $images]);
+        }
+
         Log::debug(__METHOD__ . ' - updated product', ['product_id' => $product->id]);
 
-        return response()->json($product);
+        return (new ProductResource($product))->response();
     }
 
     /**
@@ -121,7 +152,7 @@ class ProductController extends Controller
         Document::firstOrCreate(
             [
                 'owner_id' => $ownerId,
-                'owner_type' => $owerType,  
+                'owner_type' => $owerType,
                 'name' => $document->getClientOriginalName(),
                 'filename' => $filename,
                 'size' => filesize($document->getPathname()),
