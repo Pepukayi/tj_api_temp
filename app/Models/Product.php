@@ -10,9 +10,30 @@ class Product extends Model
 {
     use HasFactory;
 
+    // protected $fillable = [
+    //     'product_code',
+    //     'product_name',
+    //     'barcode',
+    //     'sku',
+    //     'category_id',
+    //     'brand',
+    //     'unit_of_measure',
+    //     'product_type',
+    //     'is_serialized',
+    //     'is_weighted',
+    //     'tax_code',
+    //     'tax_rate',
+    //     'standard_cost',
+    //     'list_price',
+    //     'is_active',
+    //     'source_system',
+    //     'source_product_key',
+    //     'images', 
+    // ];
     protected $fillable = [
         'product_code',
         'product_name',
+        'product_description',
         'barcode',
         'sku',
         'category_id',
@@ -28,7 +49,9 @@ class Product extends Model
         'is_active',
         'source_system',
         'source_product_key',
-        'images', 
+        'dwh_product_key',
+        'dwh_category_code',
+        'images',
     ];
 
     protected $casts = [

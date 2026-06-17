@@ -8,6 +8,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ProductCategory extends Model
 {
+    // protected $fillable = [
+    //     'category_code',
+    //     'category_name',
+    //     'parent_category_id',
+    //     'is_active',
+    //     'source_system',
+    //     'source_category_key',
+    // ];
     protected $fillable = [
         'category_code',
         'category_name',
@@ -15,6 +23,7 @@ class ProductCategory extends Model
         'is_active',
         'source_system',
         'source_category_key',
+        'dwh_category_key',
     ];
 
     protected $casts = [
