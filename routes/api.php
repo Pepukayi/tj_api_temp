@@ -119,6 +119,9 @@ use App\Http\Controllers\Api\Auth\{
 Route::get('products', [ProductController::class, 'index']);
 Route::get('products/{product}', [ProductController::class, 'show']);
 
+Route::get('product-categories', [ProductCategoryController::class, 'index']);
+Route::get('product-categories/{productCategory}', [ProductCategoryController::class, 'show']);
+
 Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::get('user', fn($r) => $r->user());
@@ -129,7 +132,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     // Route::apiResource('warehouses', WarehouseController::class);
     
-    Route::apiResource('product-categories', ProductCategoryController::class);
+    Route::apiResource('product-categories', ProductCategoryController::class)->except(['index', 'show', 'update']);
     // Route::get('inventory', [InventoryController::class, 'index']);
     // Route::post('inventory/adjust', [InventoryController::class, 'adjust']);
     // Route::apiResource('invoices', InvoiceController::class);
