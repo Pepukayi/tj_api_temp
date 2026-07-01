@@ -132,7 +132,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     // Route::apiResource('warehouses', WarehouseController::class);
     
-    Route::apiResource('product-categories', ProductCategoryController::class)->except(['index', 'show', 'update']);
+    Route::apiResource('product-categories', ProductCategoryController::class)->except(['index', 'show']);
     // Route::get('inventory', [InventoryController::class, 'index']);
     // Route::post('inventory/adjust', [InventoryController::class, 'adjust']);
     // Route::apiResource('invoices', InvoiceController::class);
