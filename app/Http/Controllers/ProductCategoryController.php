@@ -6,16 +6,20 @@ use App\Models\ProductCategory;
 use App\Models\Product;
 use App\Http\Requests\StoreProductCategoryRequest;
 use App\Http\Requests\UpdateProductCategoryRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 
 class ProductCategoryController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      */
     public function index(): JsonResponse
     {
+        $this->authorize('viewAny', ProductCategory::class);
+
         Log::debug(__METHOD__ . ' bof');
         $categories = ProductCategory::with('parent')->paginate(25);
 
@@ -28,6 +32,8 @@ class ProductCategoryController extends Controller
      */
     public function store(StoreProductCategoryRequest $request): JsonResponse
     {
+        $this->authorize('create', ProductCategory::class);
+
         Log::debug(__METHOD__ . ' - storing new category', $request->validated());
 
         $category = ProductCategory::create($request->validated());
@@ -42,6 +48,8 @@ class ProductCategoryController extends Controller
      */
     public function show(ProductCategory $productCategory): JsonResponse
     {
+        $this->authorize('view', $productCategory);
+
         Log::debug(__METHOD__ . ' - loading category', ['category_id' => $productCategory->id]);
 
         $productCategory->load(['parent', 'children']);
@@ -56,6 +64,8 @@ class ProductCategoryController extends Controller
      */
     public function update(UpdateProductCategoryRequest $request, ProductCategory $productCategory): JsonResponse
     {
+        $this->authorize('update', $productCategory);
+
         $data = $request->validated();
 
         Log::debug(__METHOD__ . ' - updating category', ['category_id' => $productCategory->id, 'data' => $data]);
@@ -76,6 +86,8 @@ class ProductCategoryController extends Controller
      */
     public function destroy(ProductCategory $productCategory): JsonResponse
     {
+        $this->authorize('delete', $productCategory);
+
         Log::debug(__METHOD__ . ' - deleting category', ['category_id' => $productCategory->id]);
 
         if ($productCategory->children()->exists()) {

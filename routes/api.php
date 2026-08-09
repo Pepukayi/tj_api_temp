@@ -22,6 +22,8 @@ use App\Http\Controllers\Api\FactPurchaseHeaderController;
 use App\Http\Controllers\Api\FactPurchaseLineController;
 use App\Http\Controllers\Api\FactSalesHeaderController;
 use App\Http\Controllers\Api\FactSalesLineController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 // Route::get('/', function () {
 //     return response()->json(['message' => 'Welcome to the TJTRADING Inventory API']);
 // });
@@ -94,6 +96,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::apiResource('dates', DimDateController::class);
     Route::apiResource('payment-methods', DimPaymentMethodController::class);
     Route::apiResource('roles', DimRoleController::class);
+    Route::apiResource('rbac/roles', RoleController::class);
+    Route::apiResource('users', UserController::class)->only(['index','show']);
+    Route::post('users/{user}/roles', [UserController::class, 'assignRole']);
     Route::apiResource('sales-reps', DimSalesRepController::class);
     Route::apiResource('suppliers', DimSupplierController::class);
     Route::apiResource('warehouses', DimWarehouseController::class);
@@ -131,7 +136,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::match(['PUT', 'POST'], 'products/{product}', [ProductController::class, 'update']);
 
     // Route::apiResource('warehouses', WarehouseController::class);
-    
+
     Route::apiResource('product-categories', ProductCategoryController::class)->except(['index', 'show']);
     // Route::get('inventory', [InventoryController::class, 'index']);
     // Route::post('inventory/adjust', [InventoryController::class, 'adjust']);
