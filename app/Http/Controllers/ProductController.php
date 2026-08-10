@@ -12,14 +12,18 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\File;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ProductController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      */
     public function index(): JsonResponse
     {
+        $this->authorize('viewAny', Product::class);
+
         Log::debug(__METHOD__ . ' - listing products');
 
         $products = Product::with('category')->paginate(25);
@@ -34,6 +38,8 @@ class ProductController extends Controller
      */
     public function store(StoreProductRequest $request): JsonResponse
     {
+        $this->authorize('create', Product::class);
+
         $validated = $request->validated();
         Log::debug(__METHOD__ . ' - creating product', $validated);
 
@@ -77,6 +83,8 @@ class ProductController extends Controller
      */
     public function show(Product $product): JsonResponse
     {
+        $this->authorize('view', $product);
+
         Log::debug(__METHOD__ . ' - loading product', ['product_id' => $product->id]);
 
         $product->load('category');
@@ -92,6 +100,7 @@ class ProductController extends Controller
     public function update(UpdateProductRequest $request, $id): JsonResponse
     {
         $product = Product::findOrFail($id);
+        $this->authorize('update', $product);
 
         $data = $request->validated();
         Log::debug(__METHOD__ . ' - updating product', ['product_id' => $product->id, 'data' => $data]);
@@ -136,6 +145,8 @@ class ProductController extends Controller
      */
     public function destroy(Product $product): JsonResponse
     {
+        $this->authorize('delete', $product);
+
         Log::debug(__METHOD__ . ' - deleting product', ['product_id' => $product->id]);
 
         $product->delete();
