@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\FactSalesHeaderController;
 use App\Http\Controllers\Api\FactSalesLineController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PurchaseOrderController;
 // Route::get('/', function () {
 //     return response()->json(['message' => 'Welcome to the TJTRADING Inventory API']);
 // });
@@ -97,13 +98,14 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::apiResource('payment-methods', DimPaymentMethodController::class);
     Route::apiResource('roles', DimRoleController::class);
     Route::apiResource('rbac/roles', RoleController::class);
-    Route::apiResource('users', UserController::class)->only(['index','show']);
+    Route::apiResource('users', UserController::class)->only(['index', 'show']);
     Route::post('users/{user}/roles', [UserController::class, 'assignRole']);
     Route::apiResource('sales-reps', DimSalesRepController::class);
     Route::apiResource('suppliers', DimSupplierController::class);
     Route::apiResource('warehouses', DimWarehouseController::class);
 
-    Route::apiResource('inventory-movements', FactInventoryMovementController::class);
+    Route::apiResource('purchase-orders', PurchaseOrderController::class);
+    Route::post('purchase-orders/{purchaseOrder}/approve', [PurchaseOrderController::class, 'approve']);
     Route::apiResource('payments', FactPaymentController::class);
     Route::apiResource('purchase-headers', FactPurchaseHeaderController::class);
     Route::apiResource('purchase-lines', FactPurchaseLineController::class);
