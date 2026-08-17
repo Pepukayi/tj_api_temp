@@ -10,26 +10,6 @@ class Product extends Model
 {
     use HasFactory;
 
-    // protected $fillable = [
-    //     'product_code',
-    //     'product_name',
-    //     'barcode',
-    //     'sku',
-    //     'category_id',
-    //     'brand',
-    //     'unit_of_measure',
-    //     'product_type',
-    //     'is_serialized',
-    //     'is_weighted',
-    //     'tax_code',
-    //     'tax_rate',
-    //     'standard_cost',
-    //     'list_price',
-    //     'is_active',
-    //     'source_system',
-    //     'source_product_key',
-    //     'images', 
-    // ];
     protected $fillable = [
         'product_code',
         'product_name',
@@ -46,6 +26,12 @@ class Product extends Model
         'tax_rate',
         'standard_cost',
         'list_price',
+
+        // Pricing tiers
+        'price_b',
+        'price_c',
+        'price_d',
+
         'is_active',
         'source_system',
         'source_product_key',
@@ -61,11 +47,45 @@ class Product extends Model
         'tax_rate' => 'decimal:3',
         'standard_cost' => 'decimal:4',
         'list_price' => 'decimal:2',
+
+        // Pricing tiers
+        'price_b' => 'decimal:2',
+        'price_c' => 'decimal:2',
+        'price_d' => 'decimal:2',
+
         'images' => 'array',
     ];
 
     public function category(): BelongsTo
     {
         return $this->belongsTo(ProductCategory::class, 'category_id');
+    }
+
+    /**
+     * Get the correct selling price for a customer pricing tier.
+     */
+    public function priceForTier(string $tier): float
+    {
+        return match (strtoupper($tier)) {
+            'B' => (float) ($this->price_b ?? $this->list_price),
+
+            'C' => (float) (
+                $this->price_c
+                ?? $this->price_b
+                ?? $this->list_price
+            ),
+
+            'D' => (float) (
+                $this->price_d
+                ?? $this->price_c
+                ?? $this->price_b
+                ?? $this->list_price
+            ),
+
+            default => (float) (
+                $this->price_b
+                ?? $this->list_price
+            ),
+        };
     }
 }

@@ -8,6 +8,10 @@ class DimCustomer extends Model
 {
     protected $table = 'tj_api.dim_customer';
 
+    public const TIER_WALK_IN = 'B';
+    public const TIER_INSTALLER = 'C';
+    public const TIER_DISTRIBUTOR = 'D';
+
     protected $fillable = [
         'customer_code',
         'customer_name',
@@ -24,6 +28,7 @@ class DimCustomer extends Model
         'dwh_customer_key',
         'source_system',
         'source_customer_key',
-        'is_active'
+        'is_active',
+        'pricing_tier'
     ];
 }

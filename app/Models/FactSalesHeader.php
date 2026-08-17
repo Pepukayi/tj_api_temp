@@ -1,55 +1,156 @@
 <?php
 
-namespace App\Models;
+namespace App\Http\Controllers\Api;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\FactSalesLine;
+use App\Models\FactSalesHeader;
+use App\Models\Product;
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
 
-class FactSalesHeader extends Model
+class FactSalesLineController extends BaseCrudController
 {
-    protected $table = 'tj_api.fact_sales_header';
+    protected string $model = FactSalesLine::class;
 
-    protected $fillable = [
-        'invoice_code',
-        'invoice_number',
-        'customer_id',
-        'user_id',
-        'warehouse_id',
-        'area_id',
-        'sales_rep_id',
-        'invoice_date',
-        'gross_amount',
-        'discount_amount',
-        'tax_amount',
-        'net_amount',
-        'invoice_status',
-        'pay_status',
-        'dwh_sales_header_key',
-        'source_system',
-        'source_invoice_key',
+    protected array $with = [
+        'header',
+        'product',
     ];
 
-    public function lines()
+    public function store(Request $request): JsonResponse
     {
-        return $this->hasMany(FactSalesLine::class, 'sales_header_id');
-    }
+        $validated = $request->validate([
+            'sales_header_id' => [
+                'required',
+                'integer',
+            ],
 
-    public function customer()
-    {
-        return $this->belongsTo(DimCustomer::class, 'customer_id');
-    }
+            'product_id' => [
+                'required',
+                'integer',
+            ],
 
-    public function warehouse()
-    {
-        return $this->belongsTo(DimWarehouse::class, 'warehouse_id');
-    }
+            'quantity' => [
+                'required',
+                'numeric',
+                'gt:0',
+            ],
 
-    public function area()
-    {
-        return $this->belongsTo(DimArea::class, 'area_id');
-    }
+            // Unit price must always come from backend pricing logic
+            'unit_price' => [
+                'prohibited',
+            ],
+        ]);
 
-    public function salesRep()
-    {
-        return $this->belongsTo(DimSalesRep::class, 'sales_rep_id');
+        /*
+        |--------------------------------------------------------------------------
+        | Get Sales Header and Customer
+        |--------------------------------------------------------------------------
+        */
+
+        $salesHeader = FactSalesHeader::with('customer')
+            ->findOrFail($validated['sales_header_id']);
+
+        $customer = $salesHeader->customer;
+
+        if (!$customer) {
+            return response()->json([
+                'message' => 'No customer is linked to this sales header.',
+                'sales_header_id' => $salesHeader->id,
+            ], 422);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Validate Pricing Tier
+        |--------------------------------------------------------------------------
+        */
+
+        $pricingTier = strtoupper(
+            trim((string) $customer->pricing_tier)
+        );
+
+        if (!in_array($pricingTier, ['B', 'C', 'D'], true)) {
+            return response()->json([
+                'message' => 'Customer does not have a valid pricing tier.',
+                'customer_id' => $customer->id,
+                'pricing_tier' => $customer->pricing_tier,
+            ], 422);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Get Product
+        |--------------------------------------------------------------------------
+        */
+
+        $product = Product::findOrFail(
+            $validated['product_id']
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Determine Backend Price
+        |--------------------------------------------------------------------------
+        */
+
+        $unitPrice = $product->priceForTier(
+            $pricingTier
+        );
+
+        if ($unitPrice <= 0) {
+            return response()->json([
+                'message' => 'No valid price is configured for this product and pricing tier.',
+                'product_id' => $product->id,
+                'pricing_tier' => $pricingTier,
+            ], 422);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Calculate Line Amount
+        |--------------------------------------------------------------------------
+        */
+
+        $quantity = (float) $validated['quantity'];
+
+        $lineAmount = round(
+            $quantity * $unitPrice,
+            2
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Create Sales Line
+        |--------------------------------------------------------------------------
+        */
+
+        $salesLine = FactSalesLine::create([
+            'sales_header_id' => $salesHeader->id,
+            'product_id' => $product->id,
+            'quantity' => $quantity,
+
+            // Snapshot of customer pricing
+            'pricing_tier' => $pricingTier,
+            'system_unit_price' => $unitPrice,
+
+            // Final transaction price
+            'unit_price' => $unitPrice,
+
+            'line_amount' => $lineAmount,
+
+            // Standard sale
+            'price_overridden' => false,
+        ]);
+
+        $salesLine->load([
+            'header',
+            'product',
+        ]);
+
+        return response()->json(
+            $salesLine,
+            201
+        );
     }
 }
