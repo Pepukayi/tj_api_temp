@@ -38,9 +38,16 @@ class UpdateProductRequest extends FormRequest
             'tax_rate' => 'nullable|numeric|min:0|max:100',
             'standard_cost' => 'nullable|numeric|min:0',
             'list_price' => 'nullable|numeric|min:0',
+
+            // Customer pricing tiers
+            'price_b' => 'sometimes|required|numeric|min:0',
+            'price_c' => 'sometimes|required|numeric|min:0',
+            'price_d' => 'sometimes|required|numeric|min:0',
+
             'is_active' => 'boolean',
             'source_system' => 'sometimes|required|string',
             'source_product_key' => 'sometimes|required|string',
+
             'image_1' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',
             'image_2' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',
             'image_3' => 'nullable|file|image|mimes:jpeg,png,jpg,gif|max:2048',

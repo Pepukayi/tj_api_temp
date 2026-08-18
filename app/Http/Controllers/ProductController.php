@@ -5,18 +5,23 @@ namespace App\Http\Controllers;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use App\Models\Document;
+use App\Models\DimCustomer;
+use App\Services\PricingService;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
+use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\File;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use InvalidArgumentException;
 
 class ProductController extends Controller
 {
     use AuthorizesRequests;
+
     /**
      * Display a listing of the resource.
      */
@@ -28,7 +33,9 @@ class ProductController extends Controller
 
         $products = Product::with('category')->paginate(25);
 
-        Log::debug(__METHOD__ . ' - listed products', ['count' => $products->count()]);
+        Log::debug(__METHOD__ . ' - listed products', [
+            'count' => $products->count(),
+        ]);
 
         return ProductResource::collection($products)->response();
     }
@@ -41,41 +48,91 @@ class ProductController extends Controller
         $this->authorize('create', Product::class);
 
         $validated = $request->validated();
+
         Log::debug(__METHOD__ . ' - creating product', $validated);
 
         $product = Product::create($validated);
 
-        // Handle image uploads (up to 4 named fields)
+        /*
+        |--------------------------------------------------------------------------
+        | Handle Product Images
+        |--------------------------------------------------------------------------
+        */
+
         $images = [];
-        $imageFields = ['image_1', 'image_2', 'image_3', 'image_4'];
+
+        $imageFields = [
+            'image_1',
+            'image_2',
+            'image_3',
+            'image_4',
+        ];
+
         foreach ($imageFields as $field) {
             if ($request->hasFile($field)) {
                 $image = $request->file($field);
-                // Upload to S3 and get filename
-                $filename = $this->writeToDisk($image, $product->id);
+
+                $filename = $this->writeToDisk(
+                    $image,
+                    $product->id
+                );
 
                 if (!$filename) {
-                    Log::error(__METHOD__ . ' - failed to upload image', ['field' => $field, 'product_id' => $product->id]);
-                    continue; // Skip saving document metadata if upload failed
+                    Log::error(
+                        __METHOD__ . ' - failed to upload image',
+                        [
+                            'field' => $field,
+                            'product_id' => $product->id,
+                        ]
+                    );
+
+                    continue;
                 }
 
-                // Save document metadata to DB
-                $this->saveDocument($filename, $product->id, 'Product', $image, 'image');
+                $this->saveDocument(
+                    $filename,
+                    $product->id,
+                    'Product',
+                    $image,
+                    'image'
+                );
 
-                // Collect filename for product's images array
                 $images[] = $filename;
             }
         }
 
-        // Update product with images array (only if any images were uploaded)
+        /*
+        |--------------------------------------------------------------------------
+        | Update Product Images
+        |--------------------------------------------------------------------------
+        */
+
         if (!empty($images)) {
-            Log::debug(__METHOD__ . ' - updating product with images', ['product_id' => $product->id, 'images' => $images]);
-            $product->update(['images' => $images]);
+            Log::debug(
+                __METHOD__ . ' - updating product with images',
+                [
+                    'product_id' => $product->id,
+                    'images' => $images,
+                ]
+            );
+
+            $product->update([
+                'images' => $images,
+            ]);
         }
 
-        Log::debug(__METHOD__ . ' - created product', ['product_id' => $product->id]);
+        Log::debug(
+            __METHOD__ . ' - created product',
+            [
+                'product_id' => $product->id,
+            ]
+        );
 
-        return (new ProductResource($product->refresh()))->response()->setStatusCode(201);
+        return (new ProductResource(
+            $product->refresh()
+        ))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**
@@ -85,59 +142,219 @@ class ProductController extends Controller
     {
         $this->authorize('view', $product);
 
-        Log::debug(__METHOD__ . ' - loading product', ['product_id' => $product->id]);
+        Log::debug(
+            __METHOD__ . ' - loading product',
+            [
+                'product_id' => $product->id,
+            ]
+        );
 
         $product->load('category');
 
-        Log::debug(__METHOD__ . ' - loaded product', ['product_id' => $product->id]);
+        Log::debug(
+            __METHOD__ . ' - loaded product',
+            [
+                'product_id' => $product->id,
+            ]
+        );
 
-        return (new ProductResource($product))->response();
+        return (new ProductResource(
+            $product
+        ))->response();
+    }
+
+    /**
+     * Preview the selling price of a product
+     * for a specific customer.
+     *
+     * Example:
+     *
+     * GET /api/products/15/price?customer_id=100
+     */
+    public function price(
+        Request $request,
+        int $productId,
+        PricingService $pricingService
+    ): JsonResponse {
+        /*
+        |--------------------------------------------------------------------------
+        | Validate Request
+        |--------------------------------------------------------------------------
+        */
+
+        $validated = $request->validate([
+            'customer_id' => [
+                'required',
+                'integer',
+            ],
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | Find Product
+        |--------------------------------------------------------------------------
+        */
+
+        $product = Product::findOrFail(
+            $productId
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Authorize Product Access
+        |--------------------------------------------------------------------------
+        */
+
+        $this->authorize(
+            'view',
+            $product
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Find Customer
+        |--------------------------------------------------------------------------
+        */
+
+        $customer = DimCustomer::findOrFail(
+            $validated['customer_id']
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | Determine Customer Price
+        |--------------------------------------------------------------------------
+        */
+
+        try {
+            $pricing = $pricingService->getProductPrice(
+                $product,
+                $customer
+            );
+        } catch (InvalidArgumentException $exception) {
+            return response()->json([
+                'message' => $exception->getMessage(),
+            ], 422);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Return Price Preview
+        |--------------------------------------------------------------------------
+        */
+
+        return response()->json([
+            'product_id' => $product->id,
+            'customer_id' => $customer->id,
+            'pricing_tier' => $pricing['tier'],
+            'unit_price' => $pricing['price'],
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateProductRequest $request, $id): JsonResponse
-    {
+    public function update(
+        UpdateProductRequest $request,
+        $id
+    ): JsonResponse {
         $product = Product::findOrFail($id);
-        $this->authorize('update', $product);
+
+        $this->authorize(
+            'update',
+            $product
+        );
 
         $data = $request->validated();
-        Log::debug(__METHOD__ . ' - updating product', ['product_id' => $product->id, 'data' => $data]);
+
+        Log::debug(
+            __METHOD__ . ' - updating product',
+            [
+                'product_id' => $product->id,
+                'data' => $data,
+            ]
+        );
 
         $product->update($data);
 
-        // Handle image uploads (up to 4 named fields)
+        /*
+        |--------------------------------------------------------------------------
+        | Handle Product Images
+        |--------------------------------------------------------------------------
+        */
+
         $images = [];
-        $imageFields = ['image_1', 'image_2', 'image_3', 'image_4'];
+
+        $imageFields = [
+            'image_1',
+            'image_2',
+            'image_3',
+            'image_4',
+        ];
+
         foreach ($imageFields as $field) {
             if ($request->hasFile($field)) {
                 $image = $request->file($field);
-                // Upload to S3 and get filename
-                $filename = $this->writeToDisk($image, $product->id);
+
+                $filename = $this->writeToDisk(
+                    $image,
+                    $product->id
+                );
 
                 if (!$filename) {
-                    Log::error(__METHOD__ . ' - failed to upload image', ['field' => $field, 'product_id' => $product->id]);
-                    continue; // Skip saving document metadata if upload failed
+                    Log::error(
+                        __METHOD__ . ' - failed to upload image',
+                        [
+                            'field' => $field,
+                            'product_id' => $product->id,
+                        ]
+                    );
+
+                    continue;
                 }
 
-                // Save document metadata to DB
-                $this->saveDocument($filename, $product->id, 'Product', $image, 'image');
+                $this->saveDocument(
+                    $filename,
+                    $product->id,
+                    'Product',
+                    $image,
+                    'image'
+                );
 
-                // Collect filename for product's images array
                 $images[] = $filename;
             }
         }
 
-        // Update product with images array (only if any images were uploaded)
+        /*
+        |--------------------------------------------------------------------------
+        | Update Product Images
+        |--------------------------------------------------------------------------
+        */
+
         if (!empty($images)) {
-            Log::debug(__METHOD__ . ' - updating product with images', ['product_id' => $product->id, 'images' => $images]);
-            $product->update(['images' => $images]);
+            Log::debug(
+                __METHOD__ . ' - updating product with images',
+                [
+                    'product_id' => $product->id,
+                    'images' => $images,
+                ]
+            );
+
+            $product->update([
+                'images' => $images,
+            ]);
         }
 
-        Log::debug(__METHOD__ . ' - updated product', ['product_id' => $product->id]);
+        Log::debug(
+            __METHOD__ . ' - updated product',
+            [
+                'product_id' => $product->id,
+            ]
+        );
 
-        return (new ProductResource($product))->response();
+        return (new ProductResource(
+            $product
+        ))->response();
     }
 
     /**
@@ -145,51 +362,98 @@ class ProductController extends Controller
      */
     public function destroy(Product $product): JsonResponse
     {
-        $this->authorize('delete', $product);
+        $this->authorize(
+            'delete',
+            $product
+        );
 
-        Log::debug(__METHOD__ . ' - deleting product', ['product_id' => $product->id]);
-
-        $product->delete();
-
-        Log::debug(__METHOD__ . ' - deleted product', ['product_id' => $product->id]);
-
-        return response()->json(['message' => 'Product deleted successfully']);
-    }
-
-    public function saveDocument(string $filename, int $ownerId, string $owerType, UploadedFile|File $document, string $docType)
-    {
-        Log::debug(__METHOD__ . ' : bof ');
-
-        Document::firstOrCreate(
+        Log::debug(
+            __METHOD__ . ' - deleting product',
             [
-                'owner_id' => $ownerId,
-                'owner_type' => $owerType,
-                'name' => $document->getClientOriginalName(),
-                'filename' => $filename,
-                'size' => filesize($document->getPathname()),
-                'doc_type' => $docType,
-                'file_ext' => $document->extension(),
+                'product_id' => $product->id,
             ]
         );
 
-        Log::debug(__METHOD__ . ' : eof ');
+        $product->delete();
+
+        Log::debug(
+            __METHOD__ . ' - deleted product',
+            [
+                'product_id' => $product->id,
+            ]
+        );
+
+        return response()->json([
+            'message' => 'Product deleted successfully',
+        ]);
     }
 
-    public function writeToDisk(UploadedFile|File $upload, string $ownerId): string
-    {
-        Log::debug(__METHOD__ . ' bof: ');
+    /**
+     * Save document metadata.
+     */
+    public function saveDocument(
+        string $filename,
+        int $ownerId,
+        string $owerType,
+        UploadedFile|File $document,
+        string $docType
+    ) {
+        Log::debug(
+            __METHOD__ . ' : bof '
+        );
+
+        Document::firstOrCreate([
+            'owner_id' => $ownerId,
+            'owner_type' => $owerType,
+            'name' => $document->getClientOriginalName(),
+            'filename' => $filename,
+            'size' => filesize(
+                $document->getPathname()
+            ),
+            'doc_type' => $docType,
+            'file_ext' => $document->extension(),
+        ]);
+
+        Log::debug(
+            __METHOD__ . ' : eof '
+        );
+    }
+
+    /**
+     * Write uploaded product file to S3.
+     */
+    public function writeToDisk(
+        UploadedFile|File $upload,
+        string $ownerId
+    ): string {
+        Log::debug(
+            __METHOD__ . ' bof: '
+        );
+
+        $fileName = '';
 
         try {
-            $fileName = Storage::disk('s3-private')->putFileAs(
+            $fileName = Storage::disk(
+                's3-private'
+            )->putFileAs(
                 'products/' . $ownerId,
                 $upload,
                 $upload->getClientOriginalName()
             );
         } catch (\Throwable $exception) {
-            Log::error('message: ' . print_r($exception->getMessage(), true));
+            Log::error(
+                'message: ' .
+                print_r(
+                    $exception->getMessage(),
+                    true
+                )
+            );
         }
 
-        Log::debug(__METHOD__ . ' eof: ');
+        Log::debug(
+            __METHOD__ . ' eof: '
+        );
+
         return $fileName;
     }
 }

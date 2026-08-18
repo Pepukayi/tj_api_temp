@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class FactSalesHeader extends Model
 {
@@ -28,28 +30,77 @@ class FactSalesHeader extends Model
         'source_invoice_key',
     ];
 
-    public function lines()
+    protected $casts = [
+        'invoice_date' => 'date',
+        'gross_amount' => 'decimal:2',
+        'discount_amount' => 'decimal:2',
+        'tax_amount' => 'decimal:2',
+        'net_amount' => 'decimal:2',
+    ];
+
+    /**
+     * Sales lines belonging to this sales header.
+     */
+    public function lines(): HasMany
     {
-        return $this->hasMany(FactSalesLine::class, 'sales_header_id');
+        return $this->hasMany(
+            FactSalesLine::class,
+            'sales_header_id'
+        );
     }
 
-    public function customer()
+    /**
+     * Customer associated with this sale.
+     */
+    public function customer(): BelongsTo
     {
-        return $this->belongsTo(DimCustomer::class, 'customer_id');
+        return $this->belongsTo(
+            DimCustomer::class,
+            'customer_id'
+        );
     }
 
-    public function warehouse()
+    /**
+     * Warehouse associated with this sale.
+     */
+    public function warehouse(): BelongsTo
     {
-        return $this->belongsTo(DimWarehouse::class, 'warehouse_id');
+        return $this->belongsTo(
+            DimWarehouse::class,
+            'warehouse_id'
+        );
     }
 
-    public function area()
+    /**
+     * Area associated with this sale.
+     */
+    public function area(): BelongsTo
     {
-        return $this->belongsTo(DimArea::class, 'area_id');
+        return $this->belongsTo(
+            DimArea::class,
+            'area_id'
+        );
     }
 
-    public function salesRep()
+    /**
+     * Sales representative associated with this sale.
+     */
+    public function salesRep(): BelongsTo
     {
-        return $this->belongsTo(DimSalesRep::class, 'sales_rep_id');
+        return $this->belongsTo(
+            DimSalesRep::class,
+            'sales_rep_id'
+        );
+    }
+
+    /**
+     * User who created/owns the transaction.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(
+            User::class,
+            'user_id'
+        );
     }
 }
