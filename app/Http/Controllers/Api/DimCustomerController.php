@@ -10,8 +10,31 @@ class DimCustomerController extends BaseCrudController
 {
     protected string $model = DimCustomer::class;
 
+    /**
+     * Create a new customer.
+     */
     public function store(Request $request): JsonResponse
     {
+        /*
+        |--------------------------------------------------------------------------
+        | Normalize Pricing Tier Before Validation
+        |--------------------------------------------------------------------------
+        */
+
+        if ($request->has('pricing_tier')) {
+            $request->merge([
+                'pricing_tier' => strtoupper(
+                    trim((string) $request->pricing_tier)
+                ),
+            ]);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Validate Customer
+        |--------------------------------------------------------------------------
+        */
+
         $validated = $request->validate([
             'customer_code' => [
                 'required',
@@ -100,8 +123,11 @@ class DimCustomerController extends BaseCrudController
             ],
         ]);
 
-        $validated['pricing_tier'] =
-            strtoupper($validated['pricing_tier']);
+        /*
+        |--------------------------------------------------------------------------
+        | Create Customer
+        |--------------------------------------------------------------------------
+        */
 
         $customer = DimCustomer::create(
             $validated
@@ -113,10 +139,33 @@ class DimCustomerController extends BaseCrudController
         );
     }
 
+    /**
+     * Update an existing customer.
+     */
     public function update(
         Request $request,
         int $id
     ): JsonResponse {
+        /*
+        |--------------------------------------------------------------------------
+        | Normalize Pricing Tier Before Validation
+        |--------------------------------------------------------------------------
+        */
+
+        if ($request->has('pricing_tier')) {
+            $request->merge([
+                'pricing_tier' => strtoupper(
+                    trim((string) $request->pricing_tier)
+                ),
+            ]);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Validate Customer
+        |--------------------------------------------------------------------------
+        */
+
         $validated = $request->validate([
             'customer_code' => [
                 'sometimes',
@@ -221,17 +270,25 @@ class DimCustomerController extends BaseCrudController
             ],
         ]);
 
-        if (isset($validated['pricing_tier'])) {
-            $validated['pricing_tier'] =
-                strtoupper(
-                    $validated['pricing_tier']
-                );
-        }
+        /*
+        |--------------------------------------------------------------------------
+        | Find Customer
+        |--------------------------------------------------------------------------
+        */
 
-        $customer =
-            DimCustomer::findOrFail($id);
+        $customer = DimCustomer::findOrFail(
+            $id
+        );
 
-        $customer->update($validated);
+        /*
+        |--------------------------------------------------------------------------
+        | Update Customer
+        |--------------------------------------------------------------------------
+        */
+
+        $customer->update(
+            $validated
+        );
 
         return response()->json(
             $customer

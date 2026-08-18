@@ -1,156 +1,106 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Models;
 
-use App\Models\FactSalesLine;
-use App\Models\FactSalesHeader;
-use App\Models\Product;
-use Illuminate\Http\Request;
-use Illuminate\Http\JsonResponse;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class FactSalesLineController extends BaseCrudController
+class FactSalesHeader extends Model
 {
-    protected string $model = FactSalesLine::class;
+    protected $table = 'tj_api.fact_sales_header';
 
-    protected array $with = [
-        'header',
-        'product',
+    protected $fillable = [
+        'invoice_code',
+        'invoice_number',
+        'customer_id',
+        'user_id',
+        'warehouse_id',
+        'area_id',
+        'sales_rep_id',
+        'invoice_date',
+        'gross_amount',
+        'discount_amount',
+        'tax_amount',
+        'net_amount',
+        'invoice_status',
+        'pay_status',
+        'dwh_sales_header_key',
+        'source_system',
+        'source_invoice_key',
     ];
 
-    public function store(Request $request): JsonResponse
+    protected $casts = [
+        'invoice_date' => 'date',
+        'gross_amount' => 'decimal:2',
+        'discount_amount' => 'decimal:2',
+        'tax_amount' => 'decimal:2',
+        'net_amount' => 'decimal:2',
+    ];
+
+    /**
+     * Sales lines belonging to this sales header.
+     */
+    public function lines(): HasMany
     {
-        $validated = $request->validate([
-            'sales_header_id' => [
-                'required',
-                'integer',
-            ],
-
-            'product_id' => [
-                'required',
-                'integer',
-            ],
-
-            'quantity' => [
-                'required',
-                'numeric',
-                'gt:0',
-            ],
-
-            // Unit price must always come from backend pricing logic
-            'unit_price' => [
-                'prohibited',
-            ],
-        ]);
-
-        /*
-        |--------------------------------------------------------------------------
-        | Get Sales Header and Customer
-        |--------------------------------------------------------------------------
-        */
-
-        $salesHeader = FactSalesHeader::with('customer')
-            ->findOrFail($validated['sales_header_id']);
-
-        $customer = $salesHeader->customer;
-
-        if (!$customer) {
-            return response()->json([
-                'message' => 'No customer is linked to this sales header.',
-                'sales_header_id' => $salesHeader->id,
-            ], 422);
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | Validate Pricing Tier
-        |--------------------------------------------------------------------------
-        */
-
-        $pricingTier = strtoupper(
-            trim((string) $customer->pricing_tier)
+        return $this->hasMany(
+            FactSalesLine::class,
+            'sales_header_id'
         );
+    }
 
-        if (!in_array($pricingTier, ['B', 'C', 'D'], true)) {
-            return response()->json([
-                'message' => 'Customer does not have a valid pricing tier.',
-                'customer_id' => $customer->id,
-                'pricing_tier' => $customer->pricing_tier,
-            ], 422);
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | Get Product
-        |--------------------------------------------------------------------------
-        */
-
-        $product = Product::findOrFail(
-            $validated['product_id']
+    /**
+     * Customer associated with this sale.
+     */
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(
+            DimCustomer::class,
+            'customer_id'
         );
+    }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Determine Backend Price
-        |--------------------------------------------------------------------------
-        */
-
-        $unitPrice = $product->priceForTier(
-            $pricingTier
+    /**
+     * Warehouse associated with this sale.
+     */
+    public function warehouse(): BelongsTo
+    {
+        return $this->belongsTo(
+            DimWarehouse::class,
+            'warehouse_id'
         );
+    }
 
-        if ($unitPrice <= 0) {
-            return response()->json([
-                'message' => 'No valid price is configured for this product and pricing tier.',
-                'product_id' => $product->id,
-                'pricing_tier' => $pricingTier,
-            ], 422);
-        }
-
-        /*
-        |--------------------------------------------------------------------------
-        | Calculate Line Amount
-        |--------------------------------------------------------------------------
-        */
-
-        $quantity = (float) $validated['quantity'];
-
-        $lineAmount = round(
-            $quantity * $unitPrice,
-            2
+    /**
+     * Area associated with this sale.
+     */
+    public function area(): BelongsTo
+    {
+        return $this->belongsTo(
+            DimArea::class,
+            'area_id'
         );
+    }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Create Sales Line
-        |--------------------------------------------------------------------------
-        */
+    /**
+     * Sales representative associated with this sale.
+     */
+    public function salesRep(): BelongsTo
+    {
+        return $this->belongsTo(
+            DimSalesRep::class,
+            'sales_rep_id'
+        );
+    }
 
-        $salesLine = FactSalesLine::create([
-            'sales_header_id' => $salesHeader->id,
-            'product_id' => $product->id,
-            'quantity' => $quantity,
-
-            // Snapshot of customer pricing
-            'pricing_tier' => $pricingTier,
-            'system_unit_price' => $unitPrice,
-
-            // Final transaction price
-            'unit_price' => $unitPrice,
-
-            'line_amount' => $lineAmount,
-
-            // Standard sale
-            'price_overridden' => false,
-        ]);
-
-        $salesLine->load([
-            'header',
-            'product',
-        ]);
-
-        return response()->json(
-            $salesLine,
-            201
+    /**
+     * User who created/owns the transaction.
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(
+            User::class,
+            'user_id'
         );
     }
 }

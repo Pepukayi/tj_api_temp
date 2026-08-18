@@ -29,6 +29,10 @@ class DimCustomer extends Model
         'source_system',
         'source_customer_key',
         'is_active',
-        'pricing_tier'
+        'pricing_tier',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 }
