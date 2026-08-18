@@ -19,10 +19,5 @@ class DatabaseSeeder extends Seeder
             RbacSeeder::class,
             AssignRolesToExistingUsersSeeder::class,
         ]);
-
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            ['name' => 'Test User']
-        );
     }
 }
