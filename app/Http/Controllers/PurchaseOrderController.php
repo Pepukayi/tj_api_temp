@@ -146,41 +146,59 @@ class PurchaseOrderController extends Controller
             return response()->json(['message' => 'Forbidden'], 403);
         }
 
-        // calculate totals before approval
+        $purchaseOrder->load(['supplier', 'warehouse', 'user', 'lines.product']);
+        $supplierEmail = $purchaseOrder->supplier?->email;
+
+        if (! filter_var($supplierEmail, FILTER_VALIDATE_EMAIL)) {
+            return response()->json(['message' => 'Supplier does not have a valid email address'], 422);
+        }
+
         $this->calculateTotals($purchaseOrder);
 
         $purchaseOrder->approver_id = $user->id;
         $purchaseOrder->approved_at = now();
         $purchaseOrder->status = 'approved';
-        $purchaseOrder->save();
 
+        $temporaryPdfPath = null;
         try {
-            // generate PDF and store to S3 before queuing the email
-            try {
-                $pdf = Pdf::loadView('emails.purchase_order', ['order' => $purchaseOrder]);
-                $tmpPath = sys_get_temp_dir() . '/purchase-order-' . $purchaseOrder->id . '.pdf';
-                file_put_contents($tmpPath, $pdf->output());
-
-                $uploaded = new UploadedFile($tmpPath, 'purchase-order-' . $purchaseOrder->id . '.pdf', 'application/pdf', null, true);
-                $storedFilename = $this->writeToDisk($uploaded, (string) $purchaseOrder->id);
-                if ($storedFilename) {
-                    $this->saveDocument($storedFilename, $purchaseOrder->id, 'PurchaseOrder', $uploaded, 'purchase-order');
-                }
-
-                // cleanup temp file
-                if (file_exists($tmpPath)) {
-                    @unlink($tmpPath);
-                }
-            } catch (\Throwable $pdfEx) {
-                Log::error('Failed to generate or store PO PDF: ' . $pdfEx->getMessage());
+            $temporaryPdfPath = tempnam(sys_get_temp_dir(), 'purchase-order-');
+            if ($temporaryPdfPath === false) {
+                throw new \RuntimeException('Unable to create a temporary file for the purchase order PDF.');
             }
 
-            Mail::to($purchaseOrder->supplier->email)->queue(new PurchaseOrderApproved($purchaseOrder));
+            $pdf = Pdf::loadView('emails.purchase_order', ['order' => $purchaseOrder]);
+            file_put_contents($temporaryPdfPath, $pdf->output());
+
+            $pdfName = 'purchase-order-' . $purchaseOrder->id . '.pdf';
+            $uploadedPdf = new UploadedFile($temporaryPdfPath, $pdfName, 'application/pdf', null, true);
+            $storedPdfPath = $this->writeToDisk($uploadedPdf, (string) $purchaseOrder->id);
+
+            if (! $storedPdfPath) {
+                throw new \RuntimeException('Unable to upload the purchase order PDF to S3.');
+            }
+
+            $this->saveDocument($storedPdfPath, $purchaseOrder->id, 'PurchaseOrder', $uploadedPdf, 'purchase-order');
+
+            $purchaseOrder->save();
+
+            Mail::to($supplierEmail)->queue(new PurchaseOrderApproved($purchaseOrder, $storedPdfPath));
         } catch (\Throwable $e) {
-            Log::error('Failed to queue PO approval email: ' . $e->getMessage());
+            Log::error('Failed to approve purchase order or queue supplier email.', [
+                'purchase_order_id' => $purchaseOrder->id,
+                'exception' => $e->getMessage(),
+            ]);
+
+            return response()->json(['message' => 'Unable to approve the purchase order and queue its email'], 500);
+        } finally {
+            if ($temporaryPdfPath && file_exists($temporaryPdfPath)) {
+                @unlink($temporaryPdfPath);
+            }
         }
 
-        return response()->json(['message' => 'Purchase order approved']);
+        return response()->json([
+            'message' => 'Purchase order approved and email queued',
+            'purchase_order' => $purchaseOrder->load(['supplier', 'approver']),
+        ]);
     }
 
     protected function calculateTotals(PurchaseOrder $order): void
@@ -217,7 +235,7 @@ class PurchaseOrderController extends Controller
         Log::debug(__METHOD__ . ' : eof ');
     }
 
-    public function writeToDisk(UploadedFile|File $upload, string $purchaseOrderId): string
+    public function writeToDisk(UploadedFile|File $upload, string $purchaseOrderId): ?string
     {
         Log::debug(__METHOD__ . ' bof: ');
 
@@ -229,9 +247,10 @@ class PurchaseOrderController extends Controller
             );
         } catch (\Throwable $exception) {
             Log::error('message: ' . print_r($exception->getMessage(), true));
+            return null;
         }
 
         Log::debug(__METHOD__ . ' eof: ');
-        return $fileName;
+        return $fileName ?: null;
     }
 }

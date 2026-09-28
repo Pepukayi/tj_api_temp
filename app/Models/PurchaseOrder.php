@@ -43,6 +43,11 @@ class PurchaseOrder extends Model
         return $this->belongsTo(User::class, 'captured_by');
     }
 
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approver_id');
+    }
+
     public function lines(): HasMany
     {
         return $this->hasMany(PurchaseOrderLine::class);
