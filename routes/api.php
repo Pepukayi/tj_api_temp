@@ -7,6 +7,7 @@ use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\GoodsReceiptController;
 
 use App\Http\Controllers\Api\DimAreaController;
 use App\Http\Controllers\Api\DimCustomerController;
@@ -285,6 +286,27 @@ Route::middleware(['auth:sanctum'])->group(function () {
         'purchase-orders/{purchaseOrder}/approve',
         [PurchaseOrderController::class, 'approve']
     )->whereNumber('purchaseOrder');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Goods Receipts (GRVs)
+    |--------------------------------------------------------------------------
+    */
+
+    Route::apiResource('goods-receipts', GoodsReceiptController::class)
+        ->parameters(['goods-receipts' => 'goodsReceipt']);
+
+    Route::post(
+        'goods-receipts/{goodsReceipt}/confirm',
+        [GoodsReceiptController::class, 'confirm']
+    )->whereNumber('goodsReceipt');
+
+    Route::get(
+        'goods-receipts/{goodsReceipt}/purchase-order-document',
+        [GoodsReceiptController::class, 'purchaseOrderDocument']
+    )->whereNumber('goodsReceipt')
+        ->name('goods-receipts.purchase-order-document');
 
 
     /*

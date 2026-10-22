@@ -6,6 +6,7 @@ use App\Enums\RoleName;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
@@ -17,6 +18,7 @@ class UserController extends Controller
     {
         $this->authorizeSystemAdmin($request->user());
 
+        Log::debug(__METHOD__ . ' - listing users with roles', ['actor_id' => $request->user()->id]);
         $users = User::with('roles')->get()->map(function ($user) {
             return [
                 'id' => $user->id,
@@ -26,6 +28,7 @@ class UserController extends Controller
             ];
         });
 
+        Log::debug(__METHOD__ . ' - listed users with roles', ['actor_id' => $request->user()->id, 'count' => $users->count()]);
         return response()->json($users);
     }
 
@@ -36,7 +39,9 @@ class UserController extends Controller
     {
         $this->authorizeSystemAdmin($request->user());
 
+        Log::debug(__METHOD__ . ' - loading user roles', ['actor_id' => $request->user()->id, 'user_id' => $user->id]);
         $user->load('roles');
+        Log::debug(__METHOD__ . ' - loaded user roles', ['actor_id' => $request->user()->id, 'user_id' => $user->id]);
 
         return response()->json([
             'id' => $user->id,
@@ -61,17 +66,21 @@ class UserController extends Controller
 
         $role = Role::where('name', $roleName)->first();
         if (! $role) {
+            Log::warning(__METHOD__ . ' - role not found for assignment', ['actor_id' => $request->user()->id, 'user_id' => $user->id]);
             return response()->json(['message' => 'Role not found'], 404);
         }
 
+        Log::debug(__METHOD__ . ' - assigning role to user', ['actor_id' => $request->user()->id, 'user_id' => $user->id, 'role_id' => $role->id]);
         $user->assignRole($role->name);
 
+        Log::debug(__METHOD__ . ' - assigned role to user', ['actor_id' => $request->user()->id, 'user_id' => $user->id, 'role_id' => $role->id]);
         return response()->json(['message' => 'Role assigned', 'roles' => $user->roles->pluck('name')]);
     }
 
     protected function authorizeSystemAdmin($user): void
     {
         if (! $user || ! $user->hasRole(RoleName::SYSTEM_ADMIN->value)) {
+            Log::warning(__METHOD__ . ' - forbidden user administration attempt', ['user_id' => $user?->id]);
             abort(403, 'Forbidden');
         }
     }

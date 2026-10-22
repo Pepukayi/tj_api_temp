@@ -2,14 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\DimSupplier;
-use App\Models\DimWarehouse;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderLine;
 use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\PurchaseOrderApproved;
 use App\Enums\RoleName;
@@ -24,12 +21,15 @@ class PurchaseOrderController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        Log::debug(__METHOD__ . ' - listing purchase orders');
         $orders = PurchaseOrder::with(['supplier', 'warehouse', 'user', 'lines.product'])->paginate(25);
+        Log::debug(__METHOD__ . ' - listed purchase orders', ['count' => $orders->count()]);
         return response()->json($orders);
     }
 
     public function store(Request $request): JsonResponse
     {
+        Log::debug(__METHOD__ . ' - creating purchase order', ['fields' => array_keys($request->all())]);
         $data = $request->validate([
             'supplier_id' => 'required|integer',
             'delivery_to' => 'nullable|integer',
@@ -73,16 +73,21 @@ class PurchaseOrderController extends Controller
         // calculate and persist totals
         $this->calculateTotals($order);
 
+        Log::debug(__METHOD__ . ' - created purchase order', ['purchase_order_id' => $order->id, 'line_count' => count($data['lines'])]);
         return response()->json($order->load('lines'), 201);
     }
 
     public function show(PurchaseOrder $purchaseOrder): JsonResponse
     {
-        return response()->json($purchaseOrder->load(['supplier', 'warehouse', 'user', 'lines.product']));
+        Log::debug(__METHOD__ . ' - loading purchase order', ['purchase_order_id' => $purchaseOrder->id]);
+        $purchaseOrder->load(['supplier', 'warehouse', 'user', 'lines.product']);
+        Log::debug(__METHOD__ . ' - loaded purchase order', ['purchase_order_id' => $purchaseOrder->id]);
+        return response()->json($purchaseOrder);
     }
 
     public function update(Request $request, PurchaseOrder $purchaseOrder): JsonResponse
     {
+        Log::debug(__METHOD__ . ' - updating purchase order', ['purchase_order_id' => $purchaseOrder->id, 'fields' => array_keys($request->all())]);
         $data = $request->validate([
             'supplier_id' => 'sometimes|integer',
             'delivery_to' => 'nullable|integer',
@@ -128,14 +133,17 @@ class PurchaseOrderController extends Controller
 
         $this->calculateTotals($purchaseOrder);
 
+        Log::debug(__METHOD__ . ' - updated purchase order', ['purchase_order_id' => $purchaseOrder->id]);
         return response()->json($purchaseOrder->load('lines'));
     }
 
     public function destroy(PurchaseOrder $purchaseOrder): JsonResponse
     {
+        Log::debug(__METHOD__ . ' - deleting purchase order', ['purchase_order_id' => $purchaseOrder->id]);
         $purchaseOrder->lines()->delete();
         $purchaseOrder->delete();
 
+        Log::debug(__METHOD__ . ' - deleted purchase order', ['purchase_order_id' => $purchaseOrder->id]);
         return response()->json(['message' => 'Purchase order deleted']);
     }
 
@@ -143,13 +151,16 @@ class PurchaseOrderController extends Controller
     {
         $user = $request->user();
         if (! $user || ! $user->hasRole(RoleName::SYSTEM_ADMIN->value)) {
+            Log::warning(__METHOD__ . ' - forbidden purchase order approval attempt', ['user_id' => $user?->id, 'purchase_order_id' => $purchaseOrder->id]);
             return response()->json(['message' => 'Forbidden'], 403);
         }
 
+        Log::debug(__METHOD__ . ' - starting purchase order approval', ['user_id' => $user->id, 'purchase_order_id' => $purchaseOrder->id]);
         $purchaseOrder->load(['supplier', 'warehouse', 'user', 'lines.product']);
         $supplierEmail = $purchaseOrder->supplier?->email;
 
         if (! filter_var($supplierEmail, FILTER_VALIDATE_EMAIL)) {
+            Log::warning(__METHOD__ . ' - approval rejected because supplier email is invalid', ['purchase_order_id' => $purchaseOrder->id]);
             return response()->json(['message' => 'Supplier does not have a valid email address'], 422);
         }
 
@@ -168,6 +179,7 @@ class PurchaseOrderController extends Controller
 
             $pdf = Pdf::loadView('emails.purchase_order', ['order' => $purchaseOrder]);
             file_put_contents($temporaryPdfPath, $pdf->output());
+            Log::debug(__METHOD__ . ' - generated purchase order PDF', ['purchase_order_id' => $purchaseOrder->id]);
 
             $pdfName = 'purchase-order-' . $purchaseOrder->id . '.pdf';
             $uploadedPdf = new UploadedFile($temporaryPdfPath, $pdfName, 'application/pdf', null, true);
@@ -176,16 +188,18 @@ class PurchaseOrderController extends Controller
             if (! $storedPdfPath) {
                 throw new \RuntimeException('Unable to upload the purchase order PDF to S3.');
             }
+            Log::debug(__METHOD__ . ' - uploaded purchase order PDF', ['purchase_order_id' => $purchaseOrder->id]);
 
             $this->saveDocument($storedPdfPath, $purchaseOrder->id, 'PurchaseOrder', $uploadedPdf, 'purchase-order');
 
             $purchaseOrder->save();
 
             Mail::to($supplierEmail)->queue(new PurchaseOrderApproved($purchaseOrder, $storedPdfPath));
+            Log::debug(__METHOD__ . ' - queued supplier approval email', ['purchase_order_id' => $purchaseOrder->id]);
         } catch (\Throwable $e) {
             Log::error('Failed to approve purchase order or queue supplier email.', [
                 'purchase_order_id' => $purchaseOrder->id,
-                'exception' => $e->getMessage(),
+                'exception' => $e::class,
             ]);
 
             return response()->json(['message' => 'Unable to approve the purchase order and queue its email'], 500);
@@ -232,7 +246,7 @@ class PurchaseOrderController extends Controller
             ]
         );
 
-        Log::debug(__METHOD__ . ' : eof ');
+        Log::debug(__METHOD__ . ' - saved document metadata', ['owner_type' => $owerType, 'owner_id' => $ownerId, 'doc_type' => $docType]);
     }
 
     public function writeToDisk(UploadedFile|File $upload, string $purchaseOrderId): ?string
@@ -246,11 +260,14 @@ class PurchaseOrderController extends Controller
                 $upload->getClientOriginalName()
             );
         } catch (\Throwable $exception) {
-            Log::error('message: ' . print_r($exception->getMessage(), true));
+            Log::error(__METHOD__ . ' - failed to upload purchase order file', [
+                'purchase_order_id' => $purchaseOrderId,
+                'exception' => $exception::class,
+            ]);
             return null;
         }
 
-        Log::debug(__METHOD__ . ' eof: ');
+        Log::debug(__METHOD__ . ' - uploaded purchase order file', ['purchase_order_id' => $purchaseOrderId]);
         return $fileName ?: null;
     }
 }
