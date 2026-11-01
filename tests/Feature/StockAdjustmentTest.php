@@ -23,6 +23,21 @@ class StockAdjustmentTest extends TestCase
             DB::statement("ATTACH DATABASE ':memory:' AS tj_api");
         }
 
+        DB::statement('CREATE TABLE IF NOT EXISTS tj_api.dim_warehouse (
+            id INTEGER PRIMARY KEY,
+            warehouse_code TEXT,
+            warehouse_name TEXT,
+            is_active INTEGER
+        )');
+        DB::table('tj_api.dim_warehouse')->updateOrInsert(
+            ['id' => 1],
+            ['warehouse_code' => 'WH-1', 'warehouse_name' => 'Main', 'is_active' => 1]
+        );
+        DB::table('tj_api.dim_warehouse')->updateOrInsert(
+            ['id' => 2],
+            ['warehouse_code' => 'WH-2', 'warehouse_name' => 'Second', 'is_active' => 1]
+        );
+
         DB::statement('CREATE TABLE IF NOT EXISTS tj_api.fact_inventory_movement (
             id INTEGER PRIMARY KEY,
             movement_code INTEGER UNIQUE,
@@ -84,6 +99,7 @@ class StockAdjustmentTest extends TestCase
         FactInventoryMovement::create([
             'movement_code' => 1,
             'product_id' => $productId,
+            'warehouse_id' => 1,
             'movement_date' => now()->toDateString(),
             'movement_type' => 'PURCHASE_RECEIPT',
             'quantity_in' => 2,
@@ -96,19 +112,27 @@ class StockAdjustmentTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.0.stock', 2);
 
-        $this->post("/api/products/{$productId}", ['stock' => 7])
+        $this->post("/api/products/{$productId}", ['stock' => 7, 'warehouse_id' => 1])
             ->assertOk()
             ->assertJsonPath('data.stock', 7);
 
-        $this->assertSame(7.0, (float) $this->getJson("/api/products/{$productId}")->json('data.stock'));
+        $this->getJson('/api/warehouses/1/on-hand')
+            ->assertOk()
+            ->assertJsonPath('data.0.product_id', $productId)
+            ->assertJsonPath('data.0.on_hand', 7);
+        $this->getJson('/api/warehouses/2/on-hand')
+            ->assertOk()
+            ->assertJsonPath('data', []);
+
         $this->assertDatabaseHas('tj_api.fact_inventory_movement', [
             'product_id' => $productId,
+            'warehouse_id' => 1,
             'movement_type' => 'STOCK_ADJUSTMENT',
             'quantity_in' => 5,
             'quantity_out' => 0,
         ]);
 
-        $this->post("/api/products/{$productId}", ['stock' => 1])
+        $this->post("/api/products/{$productId}", ['stock' => 1, 'warehouse_id' => 1])
             ->assertOk()
             ->assertJsonPath('data.stock', 1);
 
@@ -116,8 +140,12 @@ class StockAdjustmentTest extends TestCase
             ->selectRaw('COALESCE(SUM(COALESCE(quantity_in, 0) - COALESCE(quantity_out, 0)), 0) as on_hand')
             ->value('on_hand'));
 
-        $this->post("/api/products/{$productId}", ['stock' => -1])
+        $this->post("/api/products/{$productId}", ['stock' => -1, 'warehouse_id' => 1])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['stock']);
+
+        $this->post("/api/products/{$productId}", ['stock' => 4])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['warehouse_id']);
     }
 }

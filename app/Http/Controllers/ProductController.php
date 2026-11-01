@@ -6,6 +6,7 @@ use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use App\Models\Document;
 use App\Models\DimCustomer;
+use App\Models\DimWarehouse;
 use App\Services\PricingService;
 use App\Services\StockLedger;
 use App\Http\Requests\StoreProductRequest;
@@ -17,6 +18,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\File;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 
 class ProductController extends Controller
@@ -268,7 +270,8 @@ class ProductController extends Controller
 
         $data = $request->validated();
         $stock = array_key_exists('stock', $data) ? $data['stock'] : null;
-        unset($data['stock']);
+        $warehouseId = array_key_exists('warehouse_id', $data) ? $data['warehouse_id'] : null;
+        unset($data['stock'], $data['warehouse_id']);
 
         Log::debug(
             __METHOD__ . ' - updating product',
@@ -352,7 +355,13 @@ class ProductController extends Controller
         }
 
         if ($stock !== null) {
-            app(StockLedger::class)->setOnHand($product, (float) $stock);
+            $warehouse = DimWarehouse::findOrFail($warehouseId);
+            if (! $warehouse->is_active) {
+                throw ValidationException::withMessages([
+                    'warehouse_id' => 'Choose an active warehouse.',
+                ]);
+            }
+            app(StockLedger::class)->setOnHand($product, (float) $stock, (int) $warehouse->id);
         }
 
         Log::debug(

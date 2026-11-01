@@ -9,6 +9,7 @@ use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\GoodsReceiptController;
+use App\Http\Controllers\StockTransferController;
 
 use App\Http\Controllers\Api\DimAreaController;
 use App\Http\Controllers\Api\DimCustomerController;
@@ -249,6 +250,11 @@ Route::middleware(['auth:sanctum'])->group(function () {
         DimWarehouseController::class
     );
 
+    Route::get(
+        'warehouses/{warehouse}/on-hand',
+        [StockTransferController::class, 'onHand']
+    )->whereNumber('warehouse');
+
 
     /*
     |--------------------------------------------------------------------------
@@ -369,4 +375,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
         'inventory-movements',
         FactInventoryMovementController::class
     );
+
+    Route::apiResource('stock-transfers', StockTransferController::class)
+        ->only(['index', 'store', 'show'])
+        ->parameters(['stock-transfers' => 'stockTransfer']);
 });
