@@ -47,6 +47,7 @@ class UpdateProductRequest extends FormRequest
             'price_c' => 'sometimes|required|numeric|min:0',
             'price_d' => 'sometimes|required|numeric|min:0',
 
+            'stock' => 'sometimes|numeric|min:0',
             'is_active' => 'sometimes|boolean',
             'source_system' => 'sometimes|required|string',
             'source_product_key' => 'sometimes|required|string',

@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Document;
 use App\Models\DimCustomer;
 use App\Services\PricingService;
+use App\Services\StockLedger;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use Illuminate\Http\Request;
@@ -31,7 +32,7 @@ class ProductController extends Controller
 
         Log::debug(__METHOD__ . ' - listing products');
 
-        $products = Product::with('category')->paginate(25);
+        $products = Product::with('category')->withOnHand()->paginate(25);
 
         Log::debug(__METHOD__ . ' - listed products', [
             'count' => $products->count(),
@@ -266,16 +267,21 @@ class ProductController extends Controller
         );
 
         $data = $request->validated();
+        $stock = array_key_exists('stock', $data) ? $data['stock'] : null;
+        unset($data['stock']);
 
         Log::debug(
             __METHOD__ . ' - updating product',
             [
                 'product_id' => $product->id,
                 'data' => $data,
+                'stock' => $stock,
             ]
         );
 
-        $product->update($data);
+        if ($data !== []) {
+            $product->update($data);
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -345,6 +351,10 @@ class ProductController extends Controller
             ]);
         }
 
+        if ($stock !== null) {
+            app(StockLedger::class)->setOnHand($product, (float) $stock);
+        }
+
         Log::debug(
             __METHOD__ . ' - updated product',
             [
@@ -353,7 +363,7 @@ class ProductController extends Controller
         );
 
         return (new ProductResource(
-            $product
+            $product->refresh()
         ))->response();
     }
 
