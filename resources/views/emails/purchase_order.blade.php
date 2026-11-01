@@ -272,7 +272,7 @@
                     </tr>
                     <tr>
                         <td class="meta-label">Our Order No:</td>
-                        <td class="meta-value">{{ $order->id ?? '' }}</td>
+                        <td class="meta-value">{{ $order->po_number ?? $order->id }}</td>
                     </tr>
                     <tr>
                         <td class="meta-label">Order Taken By:</td>
@@ -374,7 +374,7 @@
     <table class="footer">
         <tr>
             <td>{{ $date?->format('Y/m/d H:i') ?? now()->format('Y/m/d H:i') }}</td>
-            <td class="center">Purchase Order {{ $order->id ?? '' }}</td>
+            <td class="center">Purchase Order {{ $order->po_number ?? $order->id }}</td>
             <td class="right">Generated {{ now()->format('Y/m/d H:i') }}</td>
         </tr>
     </table>

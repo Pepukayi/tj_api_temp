@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\ProductController;
@@ -108,6 +109,10 @@ Route::prefix('auth')->group(function () {
             '/email/resend',
             ResendVerificationController::class
         );
+
+        Route::get('/me', function (Request $request) {
+            return response()->json($request->user());
+        });
     });
 });
 
@@ -126,10 +131,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get(
-        'user',
-        fn ($request) => $request->user()
-    );
+    Route::get('user', function (Request $request) {
+        return response()->json($request->user());
+    });
 
 
     /*
