@@ -2,9 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Models\DimWarehouse;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Validation\Rule;
 
 class UpdateProductRequest extends FormRequest
 {
@@ -47,6 +49,8 @@ class UpdateProductRequest extends FormRequest
             'price_c' => 'sometimes|required|numeric|min:0',
             'price_d' => 'sometimes|required|numeric|min:0',
 
+            'stock' => 'sometimes|numeric|min:0',
+            'warehouse_id' => ['required_with:stock', 'integer', Rule::exists(DimWarehouse::class, 'id')],
             'is_active' => 'sometimes|boolean',
             'source_system' => 'sometimes|required|string',
             'source_product_key' => 'sometimes|required|string',

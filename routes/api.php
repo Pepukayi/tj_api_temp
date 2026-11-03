@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\ProductController;
@@ -7,6 +8,8 @@ use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\GoodsReceiptController;
+use App\Http\Controllers\StockTransferController;
 
 use App\Http\Controllers\Api\DimAreaController;
 use App\Http\Controllers\Api\DimCustomerController;
@@ -113,6 +116,10 @@ Route::prefix('auth')->group(function () {
             '/email/resend',
             ResendVerificationController::class
         );
+
+        Route::get('/me', function (Request $request) {
+            return response()->json($request->user());
+        });
     });
 });
 
@@ -131,10 +138,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get(
-        'user',
-        fn ($request) => $request->user()
-    );
+    Route::get('user', function (Request $request) {
+        return response()->json($request->user());
+    });
 
 
     /*
@@ -250,6 +256,11 @@ Route::middleware(['auth:sanctum'])->group(function () {
         DimWarehouseController::class
     );
 
+    Route::get(
+        'warehouses/{warehouse}/on-hand',
+        [StockTransferController::class, 'onHand']
+    )->whereNumber('warehouse');
+
 
     /*
     |--------------------------------------------------------------------------
@@ -291,6 +302,27 @@ Route::middleware(['auth:sanctum'])->group(function () {
         'purchase-orders/{purchaseOrder}/approve',
         [PurchaseOrderController::class, 'approve']
     )->whereNumber('purchaseOrder');
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Goods Receipts (GRVs)
+    |--------------------------------------------------------------------------
+    */
+
+    Route::apiResource('goods-receipts', GoodsReceiptController::class)
+        ->parameters(['goods-receipts' => 'goodsReceipt']);
+
+    Route::post(
+        'goods-receipts/{goodsReceipt}/confirm',
+        [GoodsReceiptController::class, 'confirm']
+    )->whereNumber('goodsReceipt');
+
+    Route::get(
+        'goods-receipts/{goodsReceipt}/purchase-order-document',
+        [GoodsReceiptController::class, 'purchaseOrderDocument']
+    )->whereNumber('goodsReceipt')
+        ->name('goods-receipts.purchase-order-document');
 
 
     /*
@@ -417,4 +449,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
         TradeDiscountController::class
     );
 
+
+    Route::apiResource('stock-transfers', StockTransferController::class)
+        ->only(['index', 'store', 'show'])
+        ->parameters(['stock-transfers' => 'stockTransfer']);
 });

@@ -16,6 +16,8 @@ class ProductResource extends JsonResource
     {
         $data = parent::toArray($request);
 
+        $data['stock'] = $this->stock;
+        unset($data['on_hand']);
         $data['images'] = $this->formatImages($this->images ?? []);
 
         return $data;

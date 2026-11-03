@@ -2,9 +2,12 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 class Product extends Model
 {
@@ -59,6 +62,34 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(ProductCategory::class, 'category_id');
+    }
+
+    public function inventoryMovements(): HasMany
+    {
+        return $this->hasMany(FactInventoryMovement::class, 'product_id');
+    }
+
+    public function scopeWithOnHand(Builder $query): Builder
+    {
+        $movements = (new FactInventoryMovement)->getTable();
+
+        return $query->select($query->getModel()->getTable().'.*')->selectSub(
+            DB::table($movements)
+                ->selectRaw('COALESCE(SUM(COALESCE(quantity_in, 0) - COALESCE(quantity_out, 0)), 0)')
+                ->whereRaw('product_id = products.id'),
+            'on_hand'
+        );
+    }
+
+    public function getStockAttribute(): float
+    {
+        if (array_key_exists('on_hand', $this->attributes) && $this->attributes['on_hand'] !== null) {
+            return round((float) $this->attributes['on_hand'], 4);
+        }
+
+        $total = $this->inventoryMovements()->sum(DB::raw('COALESCE(quantity_in, 0) - COALESCE(quantity_out, 0)'));
+
+        return round((float) $total, 4);
     }
 
     /**

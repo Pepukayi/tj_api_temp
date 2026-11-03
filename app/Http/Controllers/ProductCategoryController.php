@@ -20,10 +20,10 @@ class ProductCategoryController extends Controller
     {
         $this->authorize('viewAny', ProductCategory::class);
 
-        Log::debug(__METHOD__ . ' bof');
+        Log::debug(__METHOD__ . ' - listing product categories');
         $categories = ProductCategory::with('parent')->paginate(25);
 
-        Log::debug(__METHOD__ . ' eof');
+        Log::debug(__METHOD__ . ' - listed product categories', ['count' => $categories->count()]);
         return response()->json($categories);
     }
 
@@ -34,11 +34,11 @@ class ProductCategoryController extends Controller
     {
         $this->authorize('create', ProductCategory::class);
 
-        Log::debug(__METHOD__ . ' - storing new category', $request->validated());
+        Log::debug(__METHOD__ . ' - creating product category', ['fields' => array_keys($request->validated())]);
 
         $category = ProductCategory::create($request->validated());
 
-        Log::debug(__METHOD__ . ' - stored', ['category_id' => $category->id]);
+        Log::debug(__METHOD__ . ' - created product category', ['category_id' => $category->id]);
 
         return response()->json($category, 201);
     }
@@ -68,15 +68,16 @@ class ProductCategoryController extends Controller
 
         $data = $request->validated();
 
-        Log::debug(__METHOD__ . ' - updating category', ['category_id' => $productCategory->id, 'data' => $data]);
+        Log::debug(__METHOD__ . ' - updating category', ['category_id' => $productCategory->id, 'fields' => array_keys($data)]);
 
         if (isset($data['parent_category_id']) && $data['parent_category_id'] == $productCategory->id) {
+            Log::warning(__METHOD__ . ' - rejected self-parent assignment', ['category_id' => $productCategory->id]);
             return response()->json(['error' => 'Category cannot be its own parent'], 422);
         }
 
         $productCategory->update($data);
 
-        Log::debug(__METHOD__ . ' - updated', ['category_id' => $productCategory->id]);
+        Log::debug(__METHOD__ . ' - updated product category', ['category_id' => $productCategory->id]);
 
         return response()->json($productCategory);
     }
@@ -91,16 +92,18 @@ class ProductCategoryController extends Controller
         Log::debug(__METHOD__ . ' - deleting category', ['category_id' => $productCategory->id]);
 
         if ($productCategory->children()->exists()) {
+            Log::warning(__METHOD__ . ' - rejected category deletion with children', ['category_id' => $productCategory->id]);
             return response()->json(['error' => 'Cannot delete category that has child categories'], 422);
         }
 
         if (Product::where('category_id', $productCategory->id)->exists()) {
+            Log::warning(__METHOD__ . ' - rejected category deletion with products', ['category_id' => $productCategory->id]);
             return response()->json(['error' => 'Cannot delete category that has associated products'], 422);
         }
 
         $productCategory->delete();
 
-        Log::debug(__METHOD__ . ' - deleted', ['category_id' => $productCategory->id]);
+        Log::debug(__METHOD__ . ' - deleted product category', ['category_id' => $productCategory->id]);
 
         return response()->json(['message' => 'Product category deleted successfully']);
     }

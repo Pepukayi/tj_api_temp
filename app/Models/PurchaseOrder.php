@@ -28,6 +28,39 @@ class PurchaseOrder extends Model
         'approved_at' => 'datetime',
     ];
 
+    protected $appends = [
+        'po_number',
+        'purchase_order_number',
+        'total_amount',
+        'total',
+        'grand_total',
+    ];
+
+    public function getPoNumberAttribute(): string
+    {
+        return 'PO-'.str_pad((string) $this->id, 5, '0', STR_PAD_LEFT);
+    }
+
+    public function getPurchaseOrderNumberAttribute(): string
+    {
+        return $this->po_number;
+    }
+
+    public function getTotalAmountAttribute(): string
+    {
+        return number_format((float) $this->total_inc_vat, 4, '.', '');
+    }
+
+    public function getTotalAttribute(): string
+    {
+        return $this->total_amount;
+    }
+
+    public function getGrandTotalAttribute(): string
+    {
+        return $this->total_amount;
+    }
+
     public function supplier(): BelongsTo
     {
         return $this->belongsTo(DimSupplier::class, 'supplier_id');
@@ -41,6 +74,11 @@ class PurchaseOrder extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'captured_by');
+    }
+
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approver_id');
     }
 
     public function lines(): HasMany

@@ -8,6 +8,7 @@ use App\Models\PriceOverrideRequest;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class PriceOverrideController extends Controller
 {
@@ -18,6 +19,7 @@ class PriceOverrideController extends Controller
         Request $request,
         int $salesLineId
     ): JsonResponse {
+        Log::debug(__METHOD__ . ' - requesting price override', ['sales_line_id' => $salesLineId, 'user_id' => $request->user()->id]);
         $validated = $request->validate([
             'unit_price' => [
                 'required',
@@ -50,9 +52,10 @@ class PriceOverrideController extends Controller
             ->exists();
 
         if ($pendingExists) {
+            Log::warning(__METHOD__ . ' - duplicate pending price override rejected', ['sales_line_id' => $salesLine->id, 'user_id' => $request->user()->id]);
             return response()->json([
                 'message' =>
-                    'A pending price override already exists for this sales line.',
+                'A pending price override already exists for this sales line.',
             ], 422);
         }
 
@@ -65,27 +68,28 @@ class PriceOverrideController extends Controller
         $override = PriceOverrideRequest::create([
             'sales_line_id' => $salesLine->id,
             'requested_price' =>
-                $validated['unit_price'],
+            $validated['unit_price'],
 
             'reason' =>
-                $validated['reason'],
+            $validated['reason'],
 
             'requested_by' =>
-                $request->user()->id,
+            $request->user()->id,
 
             'requested_at' =>
-                now(),
+            now(),
 
             'status' =>
-                'PENDING',
+            'PENDING',
         ]);
 
+        Log::debug(__METHOD__ . ' - price override requested', ['override_id' => $override->id, 'sales_line_id' => $salesLine->id, 'user_id' => $request->user()->id]);
         return response()->json([
             'message' =>
-                'Price override submitted for approval.',
+            'Price override submitted for approval.',
 
             'data' =>
-                $override,
+            $override,
         ], 201);
     }
 
@@ -96,6 +100,7 @@ class PriceOverrideController extends Controller
         Request $request,
         int $id
     ): JsonResponse {
+        Log::debug(__METHOD__ . ' - approving price override', ['override_id' => $id, 'user_id' => $request->user()->id]);
         /*
          * Manager/Admin permission check will go here.
          *
@@ -108,9 +113,10 @@ class PriceOverrideController extends Controller
 
                 $override =
                     PriceOverrideRequest::lockForUpdate()
-                        ->findOrFail($id);
+                    ->findOrFail($id);
 
                 if ($override->status !== 'PENDING') {
+                    Log::warning(__METHOD__ . ' - non-pending override approval rejected', ['override_id' => $id, 'status' => $override->status]);
                     abort(
                         422,
                         'Price override request is not pending.'
@@ -119,9 +125,9 @@ class PriceOverrideController extends Controller
 
                 $salesLine =
                     FactSalesLine::lockForUpdate()
-                        ->findOrFail(
-                            $override->sales_line_id
-                        );
+                    ->findOrFail(
+                        $override->sales_line_id
+                    );
 
                 /*
                 |--------------------------------------------------------------------------
@@ -145,7 +151,7 @@ class PriceOverrideController extends Controller
 
                 $salesLine->line_amount = round(
                     (float) $salesLine->quantity
-                    * (float) $override->requested_price,
+                        * (float) $override->requested_price,
                     4
                 );
 
@@ -174,12 +180,13 @@ class PriceOverrideController extends Controller
             }
         );
 
+        Log::debug(__METHOD__ . ' - approved price override', ['override_id' => $id, 'sales_line_id' => $result['sales_line']->id, 'user_id' => $request->user()->id]);
         return response()->json([
             'message' =>
-                'Price override approved.',
+            'Price override approved.',
 
             'data' =>
-                $result,
+            $result,
         ]);
     }
 
@@ -190,6 +197,7 @@ class PriceOverrideController extends Controller
         Request $request,
         int $id
     ): JsonResponse {
+        Log::debug(__METHOD__ . ' - rejecting price override', ['override_id' => $id, 'user_id' => $request->user()->id]);
         $validated = $request->validate([
             'rejection_reason' => [
                 'required',
@@ -202,9 +210,10 @@ class PriceOverrideController extends Controller
             PriceOverrideRequest::findOrFail($id);
 
         if ($override->status !== 'PENDING') {
+            Log::warning(__METHOD__ . ' - non-pending override rejection rejected', ['override_id' => $id, 'status' => $override->status]);
             return response()->json([
                 'message' =>
-                    'Price override request is not pending.',
+                'Price override request is not pending.',
             ], 422);
         }
 
@@ -221,16 +230,18 @@ class PriceOverrideController extends Controller
 
         $override->save();
 
+        Log::debug(__METHOD__ . ' - rejected price override', ['override_id' => $id, 'user_id' => $request->user()->id]);
+
         /*
          * Sales line deliberately remains unchanged.
          */
 
         return response()->json([
             'message' =>
-                'Price override rejected.',
+            'Price override rejected.',
 
             'data' =>
-                $override,
+            $override,
         ]);
     }
 }
