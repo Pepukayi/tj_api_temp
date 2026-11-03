@@ -25,6 +25,12 @@ use App\Http\Controllers\Api\FactPurchaseLineController;
 use App\Http\Controllers\Api\FactSalesHeaderController;
 use App\Http\Controllers\Api\FactSalesLineController;
 
+use App\Http\Controllers\Api\PaymentTermController;
+use App\Http\Controllers\Api\CreditApplicationController;
+use App\Http\Controllers\Api\CreditApprovalController;
+use App\Http\Controllers\Api\CustomerCreditAccountController;
+use App\Http\Controllers\Api\TradeDiscountController;
+
 use App\Http\Controllers\Api\Auth\{
     RegisterController,
     LoginController,
@@ -343,4 +349,72 @@ Route::middleware(['auth:sanctum'])->group(function () {
         'inventory-movements',
         FactInventoryMovementController::class
     );
+
+    Route::apiResource(
+            'payment-terms',
+            PaymentTermController::class
+        );
+
+    Route::apiResource(
+        'credit-applications',
+        CreditApplicationController::class
+    );
+
+    Route::post(
+        'credit-applications/{creditApplication}/submit',
+        [
+            CreditApplicationController::class,
+            'submit',
+        ]
+    );
+
+    Route::post(
+        'credit-applications/{creditApplication}/approve',
+        [
+            CreditApprovalController::class,
+            'approve',
+        ]
+    )->whereNumber('creditApplication');
+
+
+    Route::post(
+        'credit-applications/{creditApplication}/reject',
+        [
+            CreditApprovalController::class,
+            'reject',
+        ]
+    )->whereNumber('creditApplication');
+
+    Route::apiResource(
+        'credit-accounts',
+        CustomerCreditAccountController::class
+    )
+    ->only([
+        'index',
+        'show',
+    ]);
+
+    Route::get(
+        'customers/{customerId}/credit',
+        [
+            CustomerCreditAccountController::class,
+            'customerCredit',
+        ]
+    )
+    ->whereNumber('customerId');
+
+    Route::post(
+        'customers/{customerId}/credit/check-trade',
+        [
+            CustomerCreditAccountController::class,
+            'checkTrade',
+        ]
+    )
+    ->whereNumber('customerId');
+
+    Route::apiResource(
+        'trade-discounts',
+        TradeDiscountController::class
+    );
+
 });

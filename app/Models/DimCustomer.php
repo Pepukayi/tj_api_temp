@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class DimCustomer extends Model
 {
@@ -35,4 +37,34 @@ class DimCustomer extends Model
     protected $casts = [
         'is_active' => 'boolean',
     ];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Credit Management Relationships
+    |--------------------------------------------------------------------------
+    */
+
+    public function creditAccount(): HasOne
+    {
+        return $this->hasOne(
+            CustomerCreditAccount::class,
+            'customer_id'
+        );
+    }
+
+    public function creditApplications(): HasMany
+    {
+        return $this->hasMany(
+            CreditApplication::class,
+            'customer_id'
+        );
+    }
+
+    public function tradeDiscounts(): HasMany
+    {
+        return $this->hasMany(
+            TradeDiscount::class,
+            'customer_id'
+        );
+    }
 }

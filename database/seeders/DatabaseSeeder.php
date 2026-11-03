@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RbacSeeder::class,
             AssignRolesToExistingUsersSeeder::class,
+            PaymentTermSeeder::class,
         ]);
     }
 }
