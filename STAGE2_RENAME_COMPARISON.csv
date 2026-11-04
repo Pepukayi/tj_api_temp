@@ -1,0 +1,44 @@
+old_name,new_name,name_collision_in_20261104_export,related_existing_tables,action
+stage2_receivables,receivables,NO,fact_sales_header / fact_payment,Rename only; no automatic row merge
+stage2_customer_statements,customer_statements,NO,,Rename only; no automatic row merge
+stage2_customer_allocations,customer_allocations,NO,,Rename only; no automatic row merge
+stage2_payables,payables,NO,fact_purchase_header / purchase_orders,Rename only; no automatic row merge
+stage2_supplier_bills,supplier_bills,NO,fact_purchase_header,Rename only; no automatic row merge
+stage2_supplier_payments,supplier_payments,NO,,Rename only; no automatic row merge
+stage2_vat_codes,vat_codes,NO,,Rename only; no automatic row merge
+stage2_vat_rates,vat_rates,NO,,Rename only; no automatic row merge
+stage2_vat_transactions,vat_transactions,NO,,Rename only; no automatic row merge
+stage2_vat_returns,vat_returns,NO,,Rename only; no automatic row merge
+stage2_bank_accounts,bank_accounts,NO,,Rename only; no automatic row merge
+stage2_bank_transactions,bank_transactions,NO,fact_payment,Rename only; no automatic row merge
+stage2_bank_reconciliations,bank_reconciliations,NO,,Rename only; no automatic row merge
+stage2_cashbook,cashbook,NO,,Rename only; no automatic row merge
+stage2_workshop_costs,workshop_costs,NO,,Rename only; no automatic row merge
+stage2_workshop_jobs,workshop_jobs,NO,,Rename only; no automatic row merge
+stage2_fixed_assets,fixed_assets,NO,,Rename only; no automatic row merge
+stage2_depreciation,depreciation,NO,,Rename only; no automatic row merge
+stage2_asset_disposals,asset_disposals,NO,,Rename only; no automatic row merge
+stage2_cost_centres,cost_centres,NO,,Rename only; no automatic row merge
+stage2_profit_centres,profit_centres,NO,,Rename only; no automatic row merge
+stage2_year_end,year_end,NO,,Rename only; no automatic row merge
+stage2_closing_entries,closing_entries,NO,,Rename only; no automatic row merge
+stage2_opening_balances,opening_balances,NO,,Rename only; no automatic row merge
+stage2_budgets,budgets,NO,,Rename only; no automatic row merge
+stage2_forecasts,forecasts,NO,,Rename only; no automatic row merge
+stage2_compliance_checks,compliance_checks,NO,,Rename only; no automatic row merge
+stage2_tax_configurations,tax_configurations,NO,,Rename only; no automatic row merge
+stage2_payroll_imports,payroll_imports,NO,,Rename only; no automatic row merge
+stage2_payroll_journals,payroll_journals,NO,,Rename only; no automatic row merge
+stage2_payroll_reconciliations,payroll_reconciliations,NO,,Rename only; no automatic row merge
+stage2_accounting_settings,accounting_settings,NO,,Rename only; no automatic row merge
+stage2_accounting_permissions,accounting_permissions,NO,,Rename only; no automatic row merge
+stage2_accounting_locks,accounting_locks,NO,,Rename only; no automatic row merge
+stage2_customer_contacts,customer_contacts,NO,dim_customer,Rename only; no automatic row merge
+stage2_customer_delivery_addresses,customer_delivery_addresses,NO,dim_customer,Rename only; no automatic row merge
+stage2_quotations,quotations,NO,,Rename only; no automatic row merge
+stage2_customer_journeys,customer_journeys,NO,,Rename only; no automatic row merge
+stage2_customer_interactions,customer_interactions,NO,,Rename only; no automatic row merge
+stage2_invoices,invoices,NO,fact_sales_header / fact_sales_line,Rename only; no automatic row merge
+stage2_payment_allocations,payment_allocations,NO,fact_payment,Rename only; no automatic row merge
+stage2_payment_reconciliations,payment_reconciliations,NO,fact_payment,Rename only; no automatic row merge
+stage2_sales_orders,sales_orders,NO,purchase_orders / purchase_order_lines,Rename only; no automatic row merge

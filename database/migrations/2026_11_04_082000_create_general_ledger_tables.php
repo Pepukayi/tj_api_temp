@@ -1,0 +1,13 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+return new class extends Migration {
+    public function up():void {
+        Schema::create('accounting_journals',function(Blueprint $t){$t->id();$t->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();$t->foreignId('accounting_period_id')->constrained('accounting_periods')->restrictOnDelete();$t->string('reference',80);$t->date('journal_date');$t->string('description',500)->nullable();$t->string('status',20)->default('draft');$t->string('source_type',40)->nullable();$t->unsignedBigInteger('source_id')->nullable();$t->unsignedBigInteger('created_by')->nullable();$t->unsignedBigInteger('approved_by')->nullable();$t->unsignedBigInteger('posted_by')->nullable();$t->timestampTz('posted_at')->nullable();$t->foreignId('reversal_of_id')->nullable()->constrained('accounting_journals')->restrictOnDelete();$t->timestamps();$t->unique(['company_financial_profile_id','reference']);$t->unique(['company_financial_profile_id','source_type','source_id']);});
+        Schema::create('accounting_journal_lines',function(Blueprint $t){$t->id();$t->foreignId('accounting_journal_id')->constrained('accounting_journals')->cascadeOnDelete();$t->foreignId('account_id')->constrained('accounts')->restrictOnDelete();$t->string('description',500)->nullable();$t->decimal('debit',18,2)->default(0);$t->decimal('credit',18,2)->default(0);$t->timestamps();});
+        Schema::create('gl_entries',function(Blueprint $t){$t->id();$t->foreignId('accounting_journal_id')->constrained('accounting_journals')->restrictOnDelete();$t->foreignId('accounting_journal_line_id')->unique()->constrained('accounting_journal_lines')->restrictOnDelete();$t->foreignId('account_id')->constrained('accounts')->restrictOnDelete();$t->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();$t->date('entry_date');$t->decimal('debit',18,2);$t->decimal('credit',18,2);$t->timestamps();$t->index(['company_financial_profile_id','entry_date']);});
+        Schema::create('accounting_audit_events',function(Blueprint $t){$t->id();$t->string('subject_type',80);$t->unsignedBigInteger('subject_id');$t->string('action',50);$t->unsignedBigInteger('actor_id')->nullable();$t->json('details')->nullable();$t->timestampTz('created_at')->useCurrent();$t->index(['subject_type','subject_id']);});
+    }
+    public function down():void { foreach(['accounting_audit_events','gl_entries','accounting_journal_lines','accounting_journals'] as $t) Schema::dropIfExists($t); }
+};

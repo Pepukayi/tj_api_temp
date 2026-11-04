@@ -1,0 +1,154 @@
+--- Stage2.1/routes/api.php
++++ Stage2.1-2.5/routes/api.php
+@@ -28,6 +28,10 @@
+ use App\Http\Controllers\Api\FactSalesHeaderController;
+ use App\Http\Controllers\Api\FactSalesLineController;
+ 
++use App\Http\Controllers\Api\ChartOfAccountsController;
++use App\Http\Controllers\Api\GeneralLedgerController;
++use App\Http\Controllers\Api\InventoryAccountingController;
++use App\Http\Controllers\Api\TaxInvoiceController;
+ use App\Http\Controllers\Api\AccountingCurrencyController;
+ use App\Http\Controllers\Api\CompanyFinancialProfileController;
+ use App\Http\Controllers\Api\FinancialYearController;
+@@ -459,6 +463,78 @@
+     Route::apiResource('stock-transfers', StockTransferController::class)
+         ->only(['index', 'store', 'show'])
+         ->parameters(['stock-transfers' => 'stockTransfer']);
++
++    /* Stage 2.2 — Chart of Accounts */
++    Route::get('accounts/hierarchy', [ChartOfAccountsController::class, 'hierarchy']);
++    Route::get('accounts', [ChartOfAccountsController::class, 'index']);
++    Route::post('accounts', [ChartOfAccountsController::class, 'store']);
++    Route::get('accounts/{account}', [ChartOfAccountsController::class, 'show'])->whereNumber('account');
++    Route::put('accounts/{account}', [ChartOfAccountsController::class, 'update'])->whereNumber('account');
++    Route::post('accounts/{account}/activate', [ChartOfAccountsController::class, 'activate'])->whereNumber('account');
++    Route::post('accounts/{account}/deactivate', [ChartOfAccountsController::class, 'deactivate'])->whereNumber('account');
++    Route::get('account-types', [ChartOfAccountsController::class, 'types']);
++    Route::post('account-types', [ChartOfAccountsController::class, 'createType']);
++    Route::get('account-groups', [ChartOfAccountsController::class, 'groups']);
++    Route::post('account-groups', [ChartOfAccountsController::class, 'createGroup']);
++    Route::get('account-numbering', [ChartOfAccountsController::class, 'numbering']);
++    Route::put('account-numbering', [ChartOfAccountsController::class, 'updateNumbering']);
++    Route::get('account-mappings', [ChartOfAccountsController::class, 'mappings']);
++    Route::post('account-mappings', [ChartOfAccountsController::class, 'createMapping']);
++    Route::put('account-mappings/{accountMapping}', [ChartOfAccountsController::class, 'updateMapping']);
++
++    /* Stage 2.3 — General Ledger */
++    Route::get('journals', [GeneralLedgerController::class, 'journals']);
++    Route::post('journals', [GeneralLedgerController::class, 'create']);
++    Route::get('journals/{journal}', [GeneralLedgerController::class, 'show'])->whereNumber('journal');
++    Route::put('journals/{journal}', [GeneralLedgerController::class, 'update'])->whereNumber('journal');
++    Route::delete('journals/{journal}', [GeneralLedgerController::class, 'delete'])->whereNumber('journal');
++    Route::post('journals/{journal}/submit', [GeneralLedgerController::class, 'submit'])->whereNumber('journal');
++    Route::post('journals/{journal}/approve', [GeneralLedgerController::class, 'approve'])->whereNumber('journal');
++    Route::post('journals/{journal}/reject', [GeneralLedgerController::class, 'reject'])->whereNumber('journal');
++    Route::post('journals/{journal}/post', [GeneralLedgerController::class, 'post'])->whereNumber('journal');
++    Route::post('journals/{journal}/reverse', [GeneralLedgerController::class, 'reverse'])->whereNumber('journal');
++    Route::get('journal-lines', [GeneralLedgerController::class, 'lines']);
++    Route::get('gl-entries', [GeneralLedgerController::class, 'entries']);
++    Route::get('gl-accounts/{account}/balance', [GeneralLedgerController::class, 'accountBalance'])->whereNumber('account');
++    Route::get('gl-accounts/{account}/transactions', [GeneralLedgerController::class, 'accountTransactions'])->whereNumber('account');
++    Route::get('gl/trial-balance', [GeneralLedgerController::class, 'trialBalance']);
++    Route::get('gl/general-ledger-report', [GeneralLedgerController::class, 'generalLedgerReport']);
++    Route::get('gl/journal-report', [GeneralLedgerController::class, 'journalReport']);
++    Route::get('gl/audit-trail', [GeneralLedgerController::class, 'audit']);
++
++    /* Stage 2.4 — Inventory Accounting */
++    Route::get('inventory-gl-mappings', [InventoryAccountingController::class, 'mappings']);
++    Route::post('inventory-gl-mappings', [InventoryAccountingController::class, 'createMapping']);
++    Route::put('inventory-gl-mappings/{inventoryGlMapping}', [InventoryAccountingController::class, 'updateMapping']);
++    Route::get('inventory-valuation', [InventoryAccountingController::class, 'valuation']);
++    Route::get('inventory-valuation/{productId}', [InventoryAccountingController::class, 'productValuation'])->whereNumber('productId');
++    Route::post('inventory-accounting/receipts/{id}/post', [InventoryAccountingController::class, 'postReceipt'])->whereNumber('id');
++    Route::post('inventory-accounting/issues/{id}/post', [InventoryAccountingController::class, 'postIssue'])->whereNumber('id');
++    Route::post('inventory-accounting/cost-of-sales/{id}/post', [InventoryAccountingController::class, 'postCostOfSales'])->whereNumber('id');
++    Route::post('inventory-accounting/adjustments/{id}/post', [InventoryAccountingController::class, 'postAdjustment'])->whereNumber('id');
++    Route::post('inventory-accounting/transfers/{id}/post', [InventoryAccountingController::class, 'postTransfer'])->whereNumber('id');
++    Route::get('inventory-accounting/transactions', [InventoryAccountingController::class, 'transactions']);
++    Route::get('inventory-variances', [InventoryAccountingController::class, 'variances']);
++    Route::post('inventory-variances/{variance}/resolve', [InventoryAccountingController::class, 'resolveVariance'])->whereNumber('variance');
++    Route::get('reports/inventory-valuation', [InventoryAccountingController::class, 'valuationReport']);
++    Route::get('reports/inventory-accounting', [InventoryAccountingController::class, 'accountingReport']);
++
++    /* Stage 2.5 — Tax Invoice Compliance */
++    Route::get('tax-invoice-numbering', [TaxInvoiceController::class, 'numbering']);
++    Route::put('tax-invoice-numbering', [TaxInvoiceController::class, 'updateNumbering']);
++    Route::get('tax-invoices', [TaxInvoiceController::class, 'index']);
++    Route::post('tax-invoices', [TaxInvoiceController::class, 'create']);
++    Route::get('tax-invoices/{taxInvoice}', [TaxInvoiceController::class, 'show'])->whereNumber('taxInvoice');
++    Route::post('tax-invoices/{taxInvoice}/validate', [TaxInvoiceController::class, 'validateInvoice'])->whereNumber('taxInvoice');
++    Route::post('tax-invoices/{taxInvoice}/issue', [TaxInvoiceController::class, 'issue'])->whereNumber('taxInvoice');
++    Route::get('tax-invoices/{taxInvoice}/pdf', [TaxInvoiceController::class, 'pdf'])->whereNumber('taxInvoice');
++    Route::get('credit-notes', [TaxInvoiceController::class, 'credits']);
++    Route::post('credit-notes', [TaxInvoiceController::class, 'createCredit']);
++    Route::get('credit-notes/{creditNote}', [TaxInvoiceController::class, 'showCredit'])->whereNumber('creditNote');
++    Route::get('debit-notes', [TaxInvoiceController::class, 'debits']);
++    Route::post('debit-notes', [TaxInvoiceController::class, 'createDebit']);
++    Route::get('debit-notes/{debitNote}', [TaxInvoiceController::class, 'showDebit'])->whereNumber('debitNote');
++    Route::get('tax-invoices/{taxInvoice}/audit-trail', [TaxInvoiceController::class, 'audit'])->whereNumber('taxInvoice');
+ 
+     /* Stage 2.1 — Accounting Foundation (all routes require Sanctum + RBAC in controllers) */
+     Route::get('currencies', [AccountingCurrencyController::class, 'index']);
+--- Stage2.1/app/Enums/PermissionName.php
++++ Stage2.1-2.5/app/Enums/PermissionName.php
+@@ -42,5 +42,17 @@
+         'credit.trade_discount.manage';
+     case ACCOUNTING_FOUNDATION_VIEW = 'accounting.foundation.view';
+     case ACCOUNTING_FOUNDATION_MANAGE = 'accounting.foundation.manage';
++    case ACCOUNTING_COA_VIEW = 'accounting.coa.view';
++    case ACCOUNTING_COA_MANAGE = 'accounting.coa.manage';
++    case ACCOUNTING_GL_VIEW = 'accounting.gl.view';
++    case ACCOUNTING_GL_MANAGE = 'accounting.gl.manage';
++    case ACCOUNTING_GL_APPROVE = 'accounting.gl.approve';
++    case ACCOUNTING_GL_POST = 'accounting.gl.post';
++    case ACCOUNTING_INVENTORY_VIEW = 'accounting.inventory.view';
++    case ACCOUNTING_INVENTORY_MANAGE = 'accounting.inventory.manage';
++    case ACCOUNTING_INVENTORY_POST = 'accounting.inventory.post';
++    case ACCOUNTING_TAX_VIEW = 'accounting.tax.view';
++    case ACCOUNTING_TAX_MANAGE = 'accounting.tax.manage';
++    case ACCOUNTING_TAX_ISSUE = 'accounting.tax.issue';
+     case ACCOUNTING_PERIOD_MANAGE = 'accounting.period.manage';
+ }
+--- Stage2.1/database/seeders/RbacSeeder.php
++++ Stage2.1-2.5/database/seeders/RbacSeeder.php
+@@ -41,6 +41,19 @@
+             PermissionName::ACCOUNTING_FOUNDATION_VIEW->value,
+             PermissionName::ACCOUNTING_FOUNDATION_MANAGE->value,
+             PermissionName::ACCOUNTING_PERIOD_MANAGE->value,
++                PermissionName::ACCOUNTING_COA_VIEW->value,
++                PermissionName::ACCOUNTING_COA_MANAGE->value,
++                PermissionName::ACCOUNTING_GL_VIEW->value,
++                PermissionName::ACCOUNTING_GL_MANAGE->value,
++                PermissionName::ACCOUNTING_GL_APPROVE->value,
++                PermissionName::ACCOUNTING_GL_POST->value,
++                PermissionName::ACCOUNTING_INVENTORY_VIEW->value,
++                PermissionName::ACCOUNTING_INVENTORY_MANAGE->value,
++                PermissionName::ACCOUNTING_INVENTORY_POST->value,
++                PermissionName::ACCOUNTING_TAX_VIEW->value,
++                PermissionName::ACCOUNTING_TAX_MANAGE->value,
++                PermissionName::ACCOUNTING_TAX_ISSUE->value,
++
+         ];
+ 
+         foreach ($permissions as $permissionName) {
+@@ -87,6 +100,19 @@
+                 PermissionName::ACCOUNTING_FOUNDATION_VIEW->value,
+                 PermissionName::ACCOUNTING_FOUNDATION_MANAGE->value,
+                 PermissionName::ACCOUNTING_PERIOD_MANAGE->value,
++                PermissionName::ACCOUNTING_COA_VIEW->value,
++                PermissionName::ACCOUNTING_COA_MANAGE->value,
++                PermissionName::ACCOUNTING_GL_VIEW->value,
++                PermissionName::ACCOUNTING_GL_MANAGE->value,
++                PermissionName::ACCOUNTING_GL_APPROVE->value,
++                PermissionName::ACCOUNTING_GL_POST->value,
++                PermissionName::ACCOUNTING_INVENTORY_VIEW->value,
++                PermissionName::ACCOUNTING_INVENTORY_MANAGE->value,
++                PermissionName::ACCOUNTING_INVENTORY_POST->value,
++                PermissionName::ACCOUNTING_TAX_VIEW->value,
++                PermissionName::ACCOUNTING_TAX_MANAGE->value,
++                PermissionName::ACCOUNTING_TAX_ISSUE->value,
++
+                 PermissionName::CREDIT_VIEW->value,
+ 
+                 PermissionName::CREDIT_APPLICATION_APPROVE->value,
