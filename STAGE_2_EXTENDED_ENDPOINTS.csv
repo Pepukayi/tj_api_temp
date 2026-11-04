@@ -1,0 +1,255 @@
+Stage,Method,Endpoint,Implementation
+6,DELETE,/api/customer-allocations/{id},Resource CRUD
+6,DELETE,/api/customer-statements/{id},Resource CRUD
+6,DELETE,/api/receivables/{id},Resource CRUD
+6,GET,/api/customer-aging,Report; some require integration
+6,GET,/api/customer-allocations,Resource CRUD
+6,GET,/api/customer-allocations/{id},Resource CRUD
+6,GET,/api/customer-statements,Resource CRUD
+6,GET,/api/customer-statements/{id},Resource CRUD
+6,GET,/api/receivables,Resource CRUD
+6,GET,/api/receivables/{id},Resource CRUD
+6,POST,/api/customer-allocations,Resource CRUD
+6,POST,/api/customer-statements,Resource CRUD
+6,POST,/api/receivables,Resource CRUD
+6,PUT,/api/customer-allocations/{id},Resource CRUD
+6,PUT,/api/customer-statements/{id},Resource CRUD
+6,PUT,/api/receivables/{id},Resource CRUD
+7,DELETE,/api/payables/{id},Resource CRUD
+7,DELETE,/api/supplier-bills/{id},Resource CRUD
+7,DELETE,/api/supplier-payments/{id},Resource CRUD
+7,GET,/api/payables,Resource CRUD
+7,GET,/api/payables/{id},Resource CRUD
+7,GET,/api/supplier-aging,Report; some require integration
+7,GET,/api/supplier-bills,Resource CRUD
+7,GET,/api/supplier-bills/{id},Resource CRUD
+7,GET,/api/supplier-payments,Resource CRUD
+7,GET,/api/supplier-payments/{id},Resource CRUD
+7,POST,/api/payables,Resource CRUD
+7,POST,/api/supplier-bills,Resource CRUD
+7,POST,/api/supplier-bills/{id}/approve,Workflow
+7,POST,/api/supplier-bills/{id}/post,Workflow
+7,POST,/api/supplier-payments,Resource CRUD
+7,POST,/api/supplier-payments/{id}/approve,Workflow
+7,POST,/api/supplier-payments/{id}/post,Workflow
+7,PUT,/api/payables/{id},Resource CRUD
+7,PUT,/api/supplier-bills/{id},Resource CRUD
+7,PUT,/api/supplier-payments/{id},Resource CRUD
+8,DELETE,/api/vat-codes/{id},Resource CRUD
+8,DELETE,/api/vat-rates/{id},Resource CRUD
+8,DELETE,/api/vat-returns/{id},Resource CRUD
+8,DELETE,/api/vat-transactions/{id},Resource CRUD
+8,GET,/api/vat-codes,Resource CRUD
+8,GET,/api/vat-codes/{id},Resource CRUD
+8,GET,/api/vat-rates,Resource CRUD
+8,GET,/api/vat-rates/{id},Resource CRUD
+8,GET,/api/vat-returns,Resource CRUD
+8,GET,/api/vat-returns/{id},Resource CRUD
+8,GET,/api/vat-transactions,Resource CRUD
+8,GET,/api/vat-transactions/{id},Resource CRUD
+8,POST,/api/vat-codes,Resource CRUD
+8,POST,/api/vat-rates,Resource CRUD
+8,POST,/api/vat-returns,Resource CRUD
+8,POST,/api/vat-transactions,Resource CRUD
+8,PUT,/api/vat-codes/{id},Resource CRUD
+8,PUT,/api/vat-rates/{id},Resource CRUD
+8,PUT,/api/vat-returns/{id},Resource CRUD
+8,PUT,/api/vat-transactions/{id},Resource CRUD
+9,DELETE,/api/bank-accounts/{id},Resource CRUD
+9,DELETE,/api/bank-reconciliations/{id},Resource CRUD
+9,DELETE,/api/bank-transactions/{id},Resource CRUD
+9,DELETE,/api/cashbook/{id},Resource CRUD
+9,GET,/api/bank-accounts,Resource CRUD
+9,GET,/api/bank-accounts/{id},Resource CRUD
+9,GET,/api/bank-reconciliations,Resource CRUD
+9,GET,/api/bank-reconciliations/{id},Resource CRUD
+9,GET,/api/bank-transactions,Resource CRUD
+9,GET,/api/bank-transactions/{id},Resource CRUD
+9,GET,/api/cashbook,Resource CRUD
+9,GET,/api/cashbook/{id},Resource CRUD
+9,POST,/api/bank-accounts,Resource CRUD
+9,POST,/api/bank-reconciliations,Resource CRUD
+9,POST,/api/bank-reconciliations/{id}/reconcile,Workflow
+9,POST,/api/bank-transactions,Resource CRUD
+9,POST,/api/cashbook,Resource CRUD
+9,PUT,/api/bank-accounts/{id},Resource CRUD
+9,PUT,/api/bank-reconciliations/{id},Resource CRUD
+9,PUT,/api/bank-transactions/{id},Resource CRUD
+9,PUT,/api/cashbook/{id},Resource CRUD
+10,DELETE,/api/workshop-costs/{id},Resource CRUD
+10,DELETE,/api/workshop-jobs/{id},Resource CRUD
+10,GET,/api/workshop-costs,Resource CRUD
+10,GET,/api/workshop-costs/{id},Resource CRUD
+10,GET,/api/workshop-jobs,Resource CRUD
+10,GET,/api/workshop-jobs/{id},Resource CRUD
+10,GET,/api/workshop-profitability,Report; some require integration
+10,POST,/api/workshop-costs,Resource CRUD
+10,POST,/api/workshop-jobs,Resource CRUD
+10,PUT,/api/workshop-costs/{id},Resource CRUD
+10,PUT,/api/workshop-jobs/{id},Resource CRUD
+11,DELETE,/api/asset-disposals/{id},Resource CRUD
+11,DELETE,/api/depreciation/{id},Resource CRUD
+11,DELETE,/api/fixed-assets/{id},Resource CRUD
+11,GET,/api/asset-disposals,Resource CRUD
+11,GET,/api/asset-disposals/{id},Resource CRUD
+11,GET,/api/depreciation,Resource CRUD
+11,GET,/api/depreciation/{id},Resource CRUD
+11,GET,/api/fixed-assets,Resource CRUD
+11,GET,/api/fixed-assets/{id},Resource CRUD
+11,POST,/api/asset-disposals,Resource CRUD
+11,POST,/api/depreciation,Resource CRUD
+11,POST,/api/fixed-assets,Resource CRUD
+11,POST,/api/fixed-assets/{id}/depreciate,Workflow
+11,PUT,/api/asset-disposals/{id},Resource CRUD
+11,PUT,/api/depreciation/{id},Resource CRUD
+11,PUT,/api/fixed-assets/{id},Resource CRUD
+12,DELETE,/api/cost-centres/{id},Resource CRUD
+12,DELETE,/api/profit-centres/{id},Resource CRUD
+12,GET,/api/cost-centres,Resource CRUD
+12,GET,/api/cost-centres/{id},Resource CRUD
+12,GET,/api/profit-centres,Resource CRUD
+12,GET,/api/profit-centres/{id},Resource CRUD
+12,GET,/api/profitability,Report; some require integration
+12,POST,/api/cost-centres,Resource CRUD
+12,POST,/api/profit-centres,Resource CRUD
+12,PUT,/api/cost-centres/{id},Resource CRUD
+12,PUT,/api/profit-centres/{id},Resource CRUD
+13,GET,/api/reports/balance-sheet,Report; some require integration
+13,GET,/api/reports/cash-flow,Report; some require integration
+13,GET,/api/reports/profit-loss,Report; some require integration
+14,DELETE,/api/closing-entries/{id},Resource CRUD
+14,DELETE,/api/opening-balances/{id},Resource CRUD
+14,DELETE,/api/year-end/{id},Resource CRUD
+14,GET,/api/closing-entries,Resource CRUD
+14,GET,/api/closing-entries/{id},Resource CRUD
+14,GET,/api/opening-balances,Resource CRUD
+14,GET,/api/opening-balances/{id},Resource CRUD
+14,GET,/api/year-end,Resource CRUD
+14,GET,/api/year-end/{id},Resource CRUD
+14,POST,/api/closing-entries,Resource CRUD
+14,POST,/api/closing-entries/{id}/post,Workflow
+14,POST,/api/opening-balances,Resource CRUD
+14,POST,/api/opening-balances/{id}/post,Workflow
+14,POST,/api/year-end,Resource CRUD
+14,POST,/api/year-end/{id}/close,Workflow
+14,PUT,/api/closing-entries/{id},Resource CRUD
+14,PUT,/api/opening-balances/{id},Resource CRUD
+14,PUT,/api/year-end/{id},Resource CRUD
+15,DELETE,/api/budgets/{id},Resource CRUD
+15,DELETE,/api/forecasts/{id},Resource CRUD
+15,GET,/api/budget-variances,Report; some require integration
+15,GET,/api/budgets,Resource CRUD
+15,GET,/api/budgets/{id},Resource CRUD
+15,GET,/api/forecasts,Resource CRUD
+15,GET,/api/forecasts/{id},Resource CRUD
+15,POST,/api/budgets,Resource CRUD
+15,POST,/api/forecasts,Resource CRUD
+15,PUT,/api/budgets/{id},Resource CRUD
+15,PUT,/api/forecasts/{id},Resource CRUD
+16,DELETE,/api/compliance-checks/{id},Resource CRUD
+16,GET,/api/accounting-audits,Report; some require integration
+16,GET,/api/audit-logs,Report; some require integration
+16,GET,/api/compliance-checks,Resource CRUD
+16,GET,/api/compliance-checks/{id},Resource CRUD
+16,POST,/api/compliance-checks,Resource CRUD
+16,PUT,/api/compliance-checks/{id},Resource CRUD
+17,DELETE,/api/tax-configurations/{id},Resource CRUD
+17,GET,/api/income-tax-calculations,Report; some require integration
+17,GET,/api/tax-configurations,Resource CRUD
+17,GET,/api/tax-configurations/{id},Resource CRUD
+17,GET,/api/tax-reports,Report; some require integration
+17,POST,/api/tax-configurations,Resource CRUD
+17,PUT,/api/tax-configurations/{id},Resource CRUD
+18,DELETE,/api/payroll-imports/{id},Resource CRUD
+18,DELETE,/api/payroll-journals/{id},Resource CRUD
+18,DELETE,/api/payroll-reconciliations/{id},Resource CRUD
+18,GET,/api/payroll-imports,Resource CRUD
+18,GET,/api/payroll-imports/{id},Resource CRUD
+18,GET,/api/payroll-journals,Resource CRUD
+18,GET,/api/payroll-journals/{id},Resource CRUD
+18,GET,/api/payroll-reconciliations,Resource CRUD
+18,GET,/api/payroll-reconciliations/{id},Resource CRUD
+18,POST,/api/payroll-imports,Resource CRUD
+18,POST,/api/payroll-journals,Resource CRUD
+18,POST,/api/payroll-journals/{id}/post,Workflow
+18,POST,/api/payroll-reconciliations,Resource CRUD
+18,PUT,/api/payroll-imports/{id},Resource CRUD
+18,PUT,/api/payroll-journals/{id},Resource CRUD
+18,PUT,/api/payroll-reconciliations/{id},Resource CRUD
+19,GET,/api/dashboard/accounting,Report; some require integration
+19,GET,/api/dashboard/cash-flow,Report; some require integration
+19,GET,/api/dashboard/receivables,Report; some require integration
+20,DELETE,/api/accounting-locks/{id},Resource CRUD
+20,DELETE,/api/accounting-permissions/{id},Resource CRUD
+20,DELETE,/api/accounting-settings/{id},Resource CRUD
+20,GET,/api/accounting-locks,Resource CRUD
+20,GET,/api/accounting-locks/{id},Resource CRUD
+20,GET,/api/accounting-permissions,Resource CRUD
+20,GET,/api/accounting-permissions/{id},Resource CRUD
+20,GET,/api/accounting-settings,Resource CRUD
+20,GET,/api/accounting-settings/{id},Resource CRUD
+20,POST,/api/accounting-locks,Resource CRUD
+20,POST,/api/accounting-permissions,Resource CRUD
+20,POST,/api/accounting-settings,Resource CRUD
+20,PUT,/api/accounting-locks/{id},Resource CRUD
+20,PUT,/api/accounting-permissions/{id},Resource CRUD
+20,PUT,/api/accounting-settings/{id},Resource CRUD
+21,DELETE,/api/customer-contacts/{id},Resource CRUD
+21,GET,/api/customer-contacts,Resource CRUD
+21,GET,/api/customer-contacts/{id},Resource CRUD
+21,POST,/api/customer-contacts,Resource CRUD
+21,PUT,/api/customer-contacts/{id},Resource CRUD
+22,DELETE,/api/customer-delivery-addresses/{id},Resource CRUD
+22,GET,/api/customer-delivery-addresses,Resource CRUD
+22,GET,/api/customer-delivery-addresses/{id},Resource CRUD
+22,POST,/api/customer-delivery-addresses,Resource CRUD
+22,PUT,/api/customer-delivery-addresses/{id},Resource CRUD
+23,GET,/api/customer-activity,Report; some require integration
+23,GET,/api/customer-history,Report; some require integration
+24,DELETE,/api/quotations/{id},Resource CRUD
+24,GET,/api/quotations,Resource CRUD
+24,GET,/api/quotations/{id},Resource CRUD
+24,POST,/api/quotations,Resource CRUD
+24,POST,/api/quotations/{id}/approve,Workflow
+24,POST,/api/quotations/{id}/convert-to-order,Workflow
+24,PUT,/api/quotations/{id},Resource CRUD
+25,DELETE,/api/customer-interactions/{id},Resource CRUD
+25,DELETE,/api/customer-journeys/{id},Resource CRUD
+25,GET,/api/customer-interactions,Resource CRUD
+25,GET,/api/customer-interactions/{id},Resource CRUD
+25,GET,/api/customer-journeys,Resource CRUD
+25,GET,/api/customer-journeys/{id},Resource CRUD
+25,POST,/api/customer-interactions,Resource CRUD
+25,POST,/api/customer-journeys,Resource CRUD
+25,PUT,/api/customer-interactions/{id},Resource CRUD
+25,PUT,/api/customer-journeys/{id},Resource CRUD
+26,DELETE,/api/invoices/{id},Resource CRUD
+26,GET,/api/invoices,Resource CRUD
+26,GET,/api/invoices/{id},Resource CRUD
+26,POST,/api/invoices,Resource CRUD
+26,POST,/api/invoices/{id}/issue,Workflow
+26,POST,/api/invoices/{id}/send,Workflow
+26,PUT,/api/invoices/{id},Resource CRUD
+27,DELETE,/api/payment-allocations/{id},Resource CRUD
+27,DELETE,/api/payment-reconciliations/{id},Resource CRUD
+27,GET,/api/payment-allocations,Resource CRUD
+27,GET,/api/payment-allocations/{id},Resource CRUD
+27,GET,/api/payment-reconciliations,Resource CRUD
+27,GET,/api/payment-reconciliations/{id},Resource CRUD
+27,POST,/api/payment-allocations,Resource CRUD
+27,POST,/api/payment-reconciliations,Resource CRUD
+27,POST,/api/payment-reconciliations/{id}/reconcile,Workflow
+27,PUT,/api/payment-allocations/{id},Resource CRUD
+27,PUT,/api/payment-reconciliations/{id},Resource CRUD
+28,GET,/api/reports/customers,Report; some require integration
+28,GET,/api/reports/payments,Report; some require integration
+28,GET,/api/reports/sales,Report; some require integration
+29,POST,/api/credit-notes/{creditNote}/approve,Credit note approval
+29,POST,/api/credit-notes/{creditNote}/post,Posting requires integration
+30,DELETE,/api/sales-orders/{id},Resource CRUD
+30,GET,/api/sales-orders,Resource CRUD
+30,GET,/api/sales-orders/{id},Resource CRUD
+30,POST,/api/sales-orders,Resource CRUD
+30,POST,/api/sales-orders/{id}/confirm,Workflow
+30,POST,/api/sales-orders/{id}/fulfil,Workflow
+30,PUT,/api/sales-orders/{id},Resource CRUD

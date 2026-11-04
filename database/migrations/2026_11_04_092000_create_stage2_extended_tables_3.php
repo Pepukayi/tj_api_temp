@@ -1,0 +1,207 @@
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void {
+        Schema::create('stage2_budgets', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->unsignedBigInteger('financial_year_id')->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_forecasts', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->unsignedBigInteger('financial_year_id')->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_compliance_checks', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_tax_configurations', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->date('effective_from')->nullable();
+            $table->date('effective_to')->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_payroll_imports', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->date('document_date')->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_payroll_journals', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->date('document_date')->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_payroll_reconciliations', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->date('document_date')->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_accounting_settings', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_accounting_permissions', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_accounting_locks', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->date('effective_from')->nullable();
+            $table->date('effective_to')->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_customer_contacts', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->unsignedBigInteger('customer_id')->nullable();
+            $table->string('email', 255)->nullable();
+            $table->string('phone', 255)->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+        Schema::create('stage2_customer_delivery_addresses', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_financial_profile_id')->constrained('company_financial_profiles')->restrictOnDelete();
+            $table->string('code', 100)->nullable();
+            $table->string('name', 255)->nullable();
+            $table->text('description')->nullable();
+            $table->decimal('amount', 18, 2)->nullable();
+            $table->char('currency_code', 3)->nullable();
+            $table->string('status', 32)->default('draft');
+            $table->unsignedBigInteger('customer_id')->nullable();
+            $table->string('address_line_1', 255)->nullable();
+            $table->string('city', 255)->nullable();
+            $table->string('postal_code', 255)->nullable();
+            $table->json('metadata')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->timestamps();
+            $table->index(['company_financial_profile_id','status']);
+        });
+    }
+    public function down(): void {
+        Schema::dropIfExists('stage2_customer_delivery_addresses');
+        Schema::dropIfExists('stage2_customer_contacts');
+        Schema::dropIfExists('stage2_accounting_locks');
+        Schema::dropIfExists('stage2_accounting_permissions');
+        Schema::dropIfExists('stage2_accounting_settings');
+        Schema::dropIfExists('stage2_payroll_reconciliations');
+        Schema::dropIfExists('stage2_payroll_journals');
+        Schema::dropIfExists('stage2_payroll_imports');
+        Schema::dropIfExists('stage2_tax_configurations');
+        Schema::dropIfExists('stage2_compliance_checks');
+        Schema::dropIfExists('stage2_forecasts');
+        Schema::dropIfExists('stage2_budgets');
+    }
+};
