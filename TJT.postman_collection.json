@@ -1,0 +1,6510 @@
+{
+  "info": {
+    "_postman_id": "506a88cc-5233-49f0-a9f6-a5a1f0d36431",
+    "name": "TJT",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "5571168"
+  },
+  "item": [
+    {
+      "name": "Roles",
+      "item": [
+        {
+          "name": "Create Role",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/rbac/roles",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "rbac",
+                "roles"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/rbac/roles"
+          },
+          "response": []
+        },
+        {
+          "name": "List Roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/rbac/roles",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "rbac",
+                "roles"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/rbac/roles"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Role",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/rbac/roles/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "rbac",
+                "roles",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/rbac/roles/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"permissions\":[\"products.view\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/rbac/roles/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "rbac",
+                "roles",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/rbac/roles/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Role",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/rbac/roles/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "rbac",
+                "roles",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/rbac/roles/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/users",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "users"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/rbac/roles"
+          },
+          "response": []
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/users/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/users/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"role\":\"SYSTEM_ADMIN\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/users/:id/roles",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "users",
+                ":id",
+                "roles"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/rbac/roles/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Authenticated User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/user",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "user"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/user"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tj_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "product_code",
+                  "value": "{{$randomUUID}}",
+                  "type": "text"
+                },
+                {
+                  "key": "product_name",
+                  "value": "Wireless Bluetooth Headphonesrr",
+                  "type": "text"
+                },
+                {
+                  "key": "barcode",
+                  "value": "1234567890123",
+                  "type": "text"
+                },
+                {
+                  "key": "sku",
+                  "value": "{{$randomBankAccount}}",
+                  "type": "text"
+                },
+                {
+                  "key": "category_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "brand",
+                  "value": "TechBrand",
+                  "type": "text"
+                },
+                {
+                  "key": "unit_of_measure",
+                  "value": "EA",
+                  "type": "text"
+                },
+                {
+                  "key": "product_type",
+                  "value": "HARDWARE",
+                  "type": "text"
+                },
+                {
+                  "key": "is_serialized",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "is_weighted",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "tax_code",
+                  "value": "GST",
+                  "type": "text"
+                },
+                {
+                  "key": "tax_rate",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "standard_cost",
+                  "value": "45.5",
+                  "type": "text"
+                },
+                {
+                  "key": "list_price",
+                  "value": "79.99",
+                  "type": "text"
+                },
+                {
+                  "key": "is_active",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "source_system",
+                  "value": "ERP",
+                  "type": "text"
+                },
+                {
+                  "key": "source_product_key",
+                  "value": "EXT-PROD-12345",
+                  "type": "text"
+                },
+                {
+                  "key": "image_1",
+                  "type": "file",
+                  "src": "/Users/pepukayichitondo/Documents/Zaziri_Logo_Latest.png"
+                },
+                {
+                  "key": "image_2",
+                  "type": "file",
+                  "src": "/Users/pepukayichitondo/Documents/Screenshot 2025-09-08 at 13.14.36.jpg"
+                },
+                {
+                  "key": "image_3",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "image_4",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{url}}/api/products",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/products",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost:8080/api/products\" -H \"Authorization: Bearer {{tj_token}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/products/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"http://localhost:8080/api/products/:id\" -H \"Authorization: Bearer {{tj_token}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": true
+              },
+              {
+                "key": "Content-Type",
+                "value": "multipart/form-data",
+                "type": "text",
+                "disabled": true
+              },
+              {
+                "key": "_method",
+                "value": "PUT",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image_1",
+                  "type": "file",
+                  "uuid": "79e7071c-eb8c-48a8-83e7-f3b48b37a532",
+                  "src": "/Users/pepukayichitondo/Desktop/side.png",
+                  "disabled": true
+                },
+                {
+                  "key": "image_2",
+                  "type": "file",
+                  "uuid": "b2cac1ec-c0ae-46f5-9ba7-7c38c1adcbe4",
+                  "src": "/Users/pepukayichitondo/Desktop/front.png",
+                  "disabled": true
+                },
+                {
+                  "key": "image_3",
+                  "type": "file",
+                  "uuid": "aaee68fc-f6bf-4894-a911-c9152df4cbb7",
+                  "src": "/Users/pepukayichitondo/Downloads/cover.png",
+                  "disabled": true
+                },
+                {
+                  "key": "image_4",
+                  "type": "file",
+                  "uuid": "8e0ffbfd-9563-4e65-9586-a1847d7c2e77",
+                  "src": "/Users/pepukayichitondo/Desktop/side.png"
+                },
+                {
+                  "key": "standard_cost",
+                  "value": "234",
+                  "type": "text",
+                  "uuid": "a8c26b8a-b04b-499e-84d3-46fa907b9808"
+                },
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text",
+                  "uuid": "2c65d6dc-4a3f-41c0-b260-4c19614831a8",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{url}}/api/products/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "6691"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT \"http://localhost:8080/api/products/:id\" -H \"Authorization: Bearer {{tj_token}}\" -H \"Content-Type: application/json\" -d '{\"sku\": \"{{$randomProductName}}\", \"name\": \"{{$randomProductName}}\", \"price\": {{$randomPrice}}}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/products/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE \"http://localhost:8080/api/products/:id\" -H \"Authorization: Bearer {{tj_token}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product Price",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/products/:productId/price?customer_id=100",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                ":productId",
+                "price"
+              ],
+              "variable": [
+                {
+                  "key": "productId",
+                  "value": "1"
+                }
+              ],
+              "query": [
+                {
+                  "key": "customer_id",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/products/:productId/price?customer_id=100"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();\n// Save variables\npm.collectionVariables.set(\"tj_token\", json.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"pepukayi@zaziri.com\",\n    \"password\": \"secret7383993\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/auth/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/auth/register",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/auth/logout",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/auth/logout"
+          },
+          "response": []
+        },
+        {
+          "name": "Resend Verification Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/auth/email/resend",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "email",
+                "resend"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/auth/email/resend"
+          },
+          "response": []
+        },
+        {
+          "name": "Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/auth/me",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/auth/me"
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/api/auth/email/verify/:id/:hash",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "email",
+                "verify",
+                ":id",
+                ":hash"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                },
+                {
+                  "key": "hash",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/auth/email/verify/:id/:hash"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Product Categories",
+      "item": [
+        {
+          "name": "Create Product Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"category_code\": \"{{$randomAlphaNumeric}}\",\n    \"category_name\": \"Hardware Tools\",\n    \"parent_category_id\": null,\n    \"is_active\": true,\n    \"source_system\": \"ERP\",\n    \"source_category_key\": \"HW001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/product-categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "product-categories"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST http://localhost:8080/api/product-categories -H \"Authorization: Bearer {{tj_token}}\" -H \"Content-Type: application/json\" -d '{\"category_code\":\"HW_TOOLS\",\"category_name\":\"Hardware Tools\",\"parent_category_id\":null,\"is_active\":true,\"source_system\":\"ERP\",\"source_category_key\":\"HW001\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "List Product Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/product-categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "product-categories"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/product-categories -H \"Authorization: Bearer {{tj_token}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Product Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/product-categories/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "product-categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET http://localhost:8080/api/product-categories/:id -H \"Authorization: Bearer {{tj_token}}\""
+          },
+          "response": []
+        },
+        {
+          "name": "Update Product Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "disabled": false
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"category_code\": \"HW_Mine\",\n    \"category_name\": \"Hardware Tools\",\n    \"parent_category_id\": null,\n    \"is_active\": true,\n    \"source_system\": \"ERP\",\n    \"source_category_key\": \"HW001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/product-categories/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "product-categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT http://localhost:8080/api/product-categories/:id -H \"Authorization: Bearer {{tj_token}}\" -H \"Content-Type: application/json\" -d '{\"category_code\":\"HW_TOOLS\",\"category_name\":\"Hardware Tools\",\"parent_category_id\":null,\"is_active\":true,\"source_system\":\"ERP\",\"source_category_key\":\"HW001\"}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Product Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "disabled": false
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/product-categories/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "product-categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE http://localhost:8080/api/product-categories/:id -H \"Authorization: Bearer {{tj_token}}\""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Purchase Orders",
+      "item": [
+        {
+          "name": "List Purchase Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-orders",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-orders"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/purchase-orders"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Purchase Order",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-orders/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-orders",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/purchase-orders/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Purchase Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"supplier_id\":1,\"delivery_to\":2,\"comments\":\"Urgent\",\"lines\":[{\"product_id\":10,\"quantity\":5,\"unit_price\":12.50,\"discount_percentage\":10,\"vat_percentage\":15},{\"product_id\":12,\"quantity\":1,\"unit_price\":100,\"discount_percentage\":0,\"vat_percentage\":15}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/purchase-orders/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-orders",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/purchase-orders/:id -H \"Content-Type: application/json\" -d '{\"supplier_id\":1,\"delivery_to\":2,\"comments\":\"Urgent\",\"lines\":[{\"product_id\":10,\"quantity\":5,\"unit_price\":12.50,\"discount_percentage\":10,\"vat_percentage\":15},{\"product_id\":12,\"quantity\":1,\"unit_price\":100,\"discount_percentage\":0,\"vat_percentage\":15}]}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Purchase Order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-orders/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-orders",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/purchase-orders/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Purchase Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"supplier_id\": 1,\n    \"delivery_to\": 2,\n    \"comments\": \"Urgent\",\n    \"lines\": [\n        {\n            \"product_id\": 10,\n            \"quantity\": 5,\n            \"unit_price\": 12.50,\n            \"discount_percentage\": 10,\n            \"vat_percentage\": 15\n        },\n        {\n            \"product_id\": 12,\n            \"quantity\": 1,\n            \"unit_price\": 100,\n            \"discount_percentage\": 0,\n            \"vat_percentage\": 15\n        }\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/api/purchase-orders",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-orders"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/purchase-orders -H \"Content-Type: application/json\" -d '{\"supplier_id\":1,\"delivery_to\":2,\"comments\":\"Urgent\",\"lines\":[{\"product_id\":10,\"quantity\":5,\"unit_price\":12.50,\"discount_percentage\":10,\"vat_percentage\":15},{\"product_id\":12,\"quantity\":1,\"unit_price\":100,\"discount_percentage\":0,\"vat_percentage\":15}]}'"
+          },
+          "response": []
+        },
+        {
+          "name": "Approve PO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-orders/{{id}}/approve",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-orders",
+                "{{id}}",
+                "approve"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Goods Recieved",
+      "item": [
+        {
+          "name": "List Goods Receipts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/goods-receipts",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "goods-receipts"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{url}}/api/goods-receipts\""
+          },
+          "response": []
+        },
+        {
+          "name": "Create Goods Receipt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "purchase_order_id",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "received_at",
+                  "value": " 2026-08-15T21:16:26.000000Z",
+                  "type": "text"
+                },
+                {
+                  "key": "warehouse_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "delivery_method",
+                  "value": " courier",
+                  "type": "text"
+                },
+                {
+                  "key": "courier_charge",
+                  "value": " 35.00",
+                  "type": "text"
+                },
+                {
+                  "key": "supplier_invoice",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][product_code]",
+                  "value": "1.02.06.0016",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][quantity_received]",
+                  "value": " 3",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][quantity_short]",
+                  "value": " 1",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][quantity_damaged]",
+                  "value": " 1",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][invoice_unit_price]",
+                  "value": " 12.50",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][new_selling_price]",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][selling_price_reviewed]",
+                  "value": "0",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][general_ledger_code]",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][good_photos][0]",
+                  "type": "file",
+                  "src": [
+                    "/Users/pepukayichitondo/Desktop/Screenshot 2026-10-20 at 09.14.17.png"
+                  ]
+                },
+                {
+                  "key": "lines[0][damaged_photos][0]",
+                  "type": "file",
+                  "src": [
+                    "/Users/pepukayichitondo/Desktop/Screenshot 2026-10-20 at 09.14.17.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{url}}/api/goods-receipts",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "goods-receipts"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"{{url}}/api/goods-receipts\""
+          },
+          "response": []
+        },
+        {
+          "name": "Update Goods Receipt",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "purchase_order_id",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "received_at",
+                  "value": " 2026-08-15T21:16:26.000000Z",
+                  "type": "text"
+                },
+                {
+                  "key": "warehouse_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "delivery_method",
+                  "value": " courier",
+                  "type": "text"
+                },
+                {
+                  "key": "courier_charge",
+                  "value": " 35.00",
+                  "type": "text"
+                },
+                {
+                  "key": "supplier_invoice",
+                  "value": "",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][product_code]",
+                  "value": "9",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][quantity_received]",
+                  "value": " 3",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][quantity_short]",
+                  "value": " 1",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][quantity_damaged]",
+                  "value": " 1",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][invoice_unit_price]",
+                  "value": " 12.50",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][new_selling_price]",
+                  "value": "50",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][selling_price_reviewed]",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "lines[0][general_ledger_code]",
+                  "value": "",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{url}}/api/goods-receipts/:goodsReceipt",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "goods-receipts",
+                ":goodsReceipt"
+              ],
+              "variable": [
+                {
+                  "key": "goodsReceipt",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT \"{{url}}/api/goods-receipts/:goodsReceipt\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Goods Receipt",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/goods-receipts/:goodsReceipt",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "goods-receipts",
+                ":goodsReceipt"
+              ],
+              "variable": [
+                {
+                  "key": "goodsReceipt",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{url}}/api/goods-receipts/:goodsReceipt\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get Purchase Order Document",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/goods-receipts/:goodsReceipt/purchase-order-document",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "goods-receipts",
+                ":goodsReceipt",
+                "purchase-order-document"
+              ],
+              "variable": [
+                {
+                  "key": "goodsReceipt",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET \"{{url}}/api/goods-receipts/:goodsReceipt/purchase-order-document\""
+          },
+          "response": []
+        },
+        {
+          "name": "Confirm Goods Receipt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/goods-receipts/:goodsReceipt/confirm",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "goods-receipts",
+                ":goodsReceipt",
+                "confirm"
+              ],
+              "variable": [
+                {
+                  "key": "goodsReceipt",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST \"{{url}}/api/goods-receipts/:goodsReceipt/confirm\""
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Goods Receipt",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/goods-receipts/:goodsReceipt",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "goods-receipts",
+                ":goodsReceipt"
+              ],
+              "variable": [
+                {
+                  "key": "goodsReceipt",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE \"{{url}}/api/goods-receipts/:goodsReceipt\""
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Goods Receipt",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/goods-receipts/:goodsReceipt",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "goods-receipts",
+                ":goodsReceipt"
+              ],
+              "variable": [
+                {
+                  "key": "goodsReceipt",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH \"{{url}}/api/goods-receipts/:goodsReceipt\""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Areas",
+      "item": [
+        {
+          "name": "List Areas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/areas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "areas"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/areas"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Area",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/areas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "areas"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/areas",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Area",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/areas/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "areas",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/areas/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Area",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/areas/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "areas",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/areas/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Area",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/areas/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "areas",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/areas/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Area",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/areas/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "areas",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/areas/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/customers"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_code\": \"CUST-1\",\n    \"customer_name\": \"Example Customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/customers/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/customers/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_code\": \"CUST-1\",\n    \"customer_name\": \"Example Customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Customer",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/customers/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_code\": \"CUST-1\",\n    \"customer_name\": \"Example Customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Customer",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/customers/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Credit",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customers/:customerId/credit",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                ":customerId",
+                "credit"
+              ],
+              "variable": [
+                {
+                  "key": "customerId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/customers/:customerId/credit"
+          },
+          "response": []
+        },
+        {
+          "name": "Check Trade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customers/:customerId/credit/check-trade",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customers",
+                ":customerId",
+                "credit",
+                "check-trade"
+              ],
+              "variable": [
+                {
+                  "key": "customerId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/customers/:customerId/credit/check-trade",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Customer Categories",
+      "item": [
+        {
+          "name": "List Customer Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customer-categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customer-categories"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/customer-categories"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Customer Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customer-categories",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customer-categories"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/customer-categories",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Customer Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customer-categories/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customer-categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/customer-categories/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Customer Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customer-categories/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customer-categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/customer-categories/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Customer Category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customer-categories/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customer-categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/customer-categories/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Customer Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/customer-categories/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "customer-categories",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/customer-categories/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dates",
+      "item": [
+        {
+          "name": "List Dates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/dates",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "dates"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/dates"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Date",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/dates",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "dates"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/dates",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Date",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/dates/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "dates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/dates/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Date",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/dates/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "dates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/dates/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Date",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/dates/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "dates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/dates/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Date",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/dates/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "dates",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/dates/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment Methods",
+      "item": [
+        {
+          "name": "List Payment Methods",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-methods",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-methods"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/payment-methods"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Payment Method",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-methods",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-methods"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/payment-methods",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment Method",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-methods/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-methods",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/payment-methods/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Payment Method",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-methods/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-methods",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/payment-methods/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Payment Method",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-methods/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-methods",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/payment-methods/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Payment Method",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-methods/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-methods",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/payment-methods/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dimension Roles",
+      "item": [
+        {
+          "name": "List Dimension Roles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/roles",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "roles"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/roles"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Dimension Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/roles",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "roles"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/roles",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Dimension Role",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/roles/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "roles",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/roles/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Dimension Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/roles/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "roles",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/roles/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Dimension Role",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/roles/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "roles",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/roles/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Dimension Role",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/roles/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "roles",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/roles/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sales Reps",
+      "item": [
+        {
+          "name": "List Sales Reps",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-reps",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-reps"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/sales-reps"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Sales Rep",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-reps",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-reps"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/sales-reps",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sales Rep",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-reps/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-reps",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/sales-reps/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Sales Rep",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-reps/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-reps",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/sales-reps/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Sales Rep",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-reps/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-reps",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/sales-reps/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Sales Rep",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-reps/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-reps",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/sales-reps/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "List Suppliers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/suppliers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/suppliers"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Supplier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/suppliers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "suppliers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/suppliers",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supplier",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/suppliers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/suppliers/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Supplier",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/suppliers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/suppliers/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Supplier",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/suppliers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/suppliers/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Supplier",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/suppliers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "suppliers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/suppliers/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Warehouses",
+      "item": [
+        {
+          "name": "List Warehouses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/warehouses",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "warehouses"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/warehouses"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Warehouse",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/warehouses",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "warehouses"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/warehouses",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Warehouse",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/warehouses/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "warehouses",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/warehouses/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Warehouse",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/warehouses/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "warehouses",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/warehouses/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Warehouse",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/warehouses/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "warehouses",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/warehouses/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Warehouse",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/warehouses/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "warehouses",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/warehouses/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Warehouse On Hand",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/warehouses/:warehouse/on-hand",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "warehouses",
+                ":warehouse",
+                "on-hand"
+              ],
+              "variable": [
+                {
+                  "key": "warehouse",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/warehouses/:warehouse/on-hand"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "List Payments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payments",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/payments"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payments",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/payments",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payments/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/payments/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Payment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payments/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/payments/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Payment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payments/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/payments/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Payment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payments/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/payments/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Purchase Headers",
+      "item": [
+        {
+          "name": "List Purchase Headers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-headers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-headers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/purchase-headers"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Purchase Header",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-headers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-headers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/purchase-headers",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Purchase Header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-headers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-headers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/purchase-headers/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Purchase Header",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-headers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-headers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/purchase-headers/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Purchase Header",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-headers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-headers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/purchase-headers/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Purchase Header",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-headers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-headers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/purchase-headers/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Purchase Lines",
+      "item": [
+        {
+          "name": "List Purchase Lines",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-lines",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-lines"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/purchase-lines"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Purchase Line",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-lines",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-lines"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/purchase-lines",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Purchase Line",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-lines/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-lines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/purchase-lines/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Purchase Line",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-lines/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-lines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/purchase-lines/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Purchase Line",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-lines/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-lines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/purchase-lines/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Purchase Line",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/purchase-lines/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "purchase-lines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/purchase-lines/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sales Headers",
+      "item": [
+        {
+          "name": "List Sales Headers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-headers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-headers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/sales-headers"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Sales Header",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-headers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-headers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/sales-headers",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sales Header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-headers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-headers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/sales-headers/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Sales Header",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-headers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-headers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/sales-headers/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Sales Header",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-headers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-headers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/sales-headers/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Sales Header",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-headers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-headers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/sales-headers/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sales Lines",
+      "item": [
+        {
+          "name": "List Sales Lines",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-lines",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-lines"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/sales-lines"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Sales Line",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-lines",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-lines"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/sales-lines",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sales Line",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-lines/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-lines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/sales-lines/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Sales Line",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-lines/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-lines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/sales-lines/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Sales Line",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-lines/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-lines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/sales-lines/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Sales Line",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/sales-lines/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "sales-lines",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/sales-lines/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Inventory Movements",
+      "item": [
+        {
+          "name": "List Inventory Movements",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/inventory-movements",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "inventory-movements"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/inventory-movements"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Inventory Movement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/inventory-movements",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "inventory-movements"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/inventory-movements",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Inventory Movement",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/inventory-movements/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "inventory-movements",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/inventory-movements/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Inventory Movement",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/inventory-movements/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "inventory-movements",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/inventory-movements/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Inventory Movement",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/inventory-movements/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "inventory-movements",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/inventory-movements/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Inventory Movement",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/inventory-movements/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "inventory-movements",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/inventory-movements/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment Terms",
+      "item": [
+        {
+          "name": "List Payment Terms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-terms",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-terms"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/payment-terms"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Payment Term",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-terms",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-terms"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/payment-terms",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payment Term",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-terms/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-terms",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/payment-terms/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Payment Term",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-terms/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-terms",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/payment-terms/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Payment Term",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-terms/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-terms",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/payment-terms/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Payment Term",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/payment-terms/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "payment-terms",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/payment-terms/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Credit Applications",
+      "item": [
+        {
+          "name": "List Credit Applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/credit-applications"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Credit Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/credit-applications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_id\": 1,\n    \"application_type\": \"NEW_CREDIT\",\n    \"account_type\": \"CREDIT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Credit Application",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/credit-applications/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Credit Application",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/credit-applications/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_id\": 1,\n    \"application_type\": \"new_credit\",\n    \"account_type\": \"credit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Credit Application",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/credit-applications/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_id\": 1,\n    \"application_type\": \"new_credit\",\n    \"account_type\": \"credit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Credit Application",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/credit-applications/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Credit Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications/:creditApplication/submit",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications",
+                ":creditApplication",
+                "submit"
+              ],
+              "variable": [
+                {
+                  "key": "creditApplication",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/credit-applications/:creditApplication/submit",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Approve Credit Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications/:creditApplication/approve",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications",
+                ":creditApplication",
+                "approve"
+              ],
+              "variable": [
+                {
+                  "key": "creditApplication",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/credit-applications/:creditApplication/approve",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject Credit Application",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-applications/:creditApplication/reject",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-applications",
+                ":creditApplication",
+                "reject"
+              ],
+              "variable": [
+                {
+                  "key": "creditApplication",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/credit-applications/:creditApplication/reject",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Credit Accounts",
+      "item": [
+        {
+          "name": "List Credit Accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-accounts",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-accounts"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/credit-accounts"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Credit Account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/credit-accounts/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "credit-accounts",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/credit-accounts/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trade Discounts",
+      "item": [
+        {
+          "name": "List Trade Discounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/trade-discounts",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "trade-discounts"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/trade-discounts"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Trade Discount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/trade-discounts",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "trade-discounts"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/trade-discounts",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Trade Discount",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/trade-discounts/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "trade-discounts",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/trade-discounts/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Trade Discount",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/trade-discounts/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "trade-discounts",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PUT {{url}}/api/trade-discounts/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patch Trade Discount",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/trade-discounts/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "trade-discounts",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X PATCH {{url}}/api/trade-discounts/:id",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Trade Discount",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/trade-discounts/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "trade-discounts",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X DELETE {{url}}/api/trade-discounts/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Stock Transfers",
+      "item": [
+        {
+          "name": "List Stock Transfers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/stock-transfers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "stock-transfers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/stock-transfers"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Stock Transfer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/stock-transfers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "stock-transfers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/stock-transfers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"from_warehouse_id\": 1,\n    \"to_warehouse_id\": 2,\n    \"document_date\": \"2026-11-04\",\n    \"reference\": \"VAN-1\",\n    \"lines\": [\n        {\"product_id\": 1, \"quantity\": 1}\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Stock Transfer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/stock-transfers/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "stock-transfers",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/stock-transfers/:id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Picking",
+      "item": [
+        {
+          "name": "List Pickers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/pickers",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "pickers"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/pickers"
+          },
+          "response": []
+        },
+        {
+          "name": "List Unpicked Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/orders/unpicked",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "unpicked"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/orders/unpicked"
+          },
+          "response": []
+        },
+        {
+          "name": "List Picking Lists",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/picking-lists",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "picking-lists"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/picking-lists"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Picking List",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/picking-lists",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "picking-lists"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/picking-lists",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"warehouse_id\": 1,\n    \"order_id\": 1,\n    \"picker\": \"Asanda\",\n    \"pick_date\": \"2026-11-04\",\n    \"lines\": [\n        {\"product_id\": 1, \"quantity\": 1}\n    ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Picking List",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/picking-lists/:id",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "picking-lists",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/picking-lists/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Confirm Picking List",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/picking-lists/:pickingList/confirm",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "picking-lists",
+                ":pickingList",
+                "confirm"
+              ],
+              "variable": [
+                {
+                  "key": "pickingList",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/picking-lists/:pickingList/confirm"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Workshop",
+      "item": [
+        {
+          "name": "List Job Cards",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/job-cards",
+              "host": ["{{url}}"],
+              "path": ["api", "job-cards"]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/job-cards"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Job Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_id\": 1,\n    \"appliance\": \"Stove\",\n    \"serial_number\": \"SN-1\",\n    \"technician_id\": 1,\n    \"booked_date\": \"2026-11-04\",\n    \"priority\": \"Normal\",\n    \"fault\": \"Does not heat\",\n    \"lines\": [\n        {\"product_id\": 1, \"quantity\": 1, \"unit_price\": 12}\n    ],\n    \"labour\": [\n        {\"description\": \"Diagnosis\", \"hours\": 1, \"rate\": 250}\n    ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{url}}/api/job-cards",
+              "host": ["{{url}}"],
+              "path": ["api", "job-cards"]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/job-cards"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Job Card",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/job-cards/:id",
+              "host": ["{{url}}"],
+              "path": ["api", "job-cards", ":id"],
+              "variable": [{ "key": "id", "value": "1" }]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/api/job-cards/:id"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Job Card Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"status\": \"In progress\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{url}}/api/job-cards/:jobCard/status",
+              "host": ["{{url}}"],
+              "path": ["api", "job-cards", ":jobCard", "status"],
+              "variable": [{ "key": "jobCard", "value": "1" }]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/job-cards/:jobCard/status"
+          },
+          "response": []
+        },
+        {
+          "name": "Email Job Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tj_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/job-cards/:jobCard/email",
+              "host": ["{{url}}"],
+              "path": ["api", "job-cards", ":jobCard", "email"],
+              "variable": [{ "key": "jobCard", "value": "1" }]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/api/job-cards/:jobCard/email"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Web",
+      "item": [
+        {
+          "name": "Login Page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/login"
+          },
+          "response": []
+        },
+        {
+          "name": "Web Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "description": "Generated from cURL: curl -X POST {{url}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Web Verify Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/email/verify/:id/:hash",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "email",
+                "verify",
+                ":id",
+                ":hash"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                },
+                {
+                  "key": "hash",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Generated from cURL: curl -X GET {{url}}/email/verify/:id/:hash"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ping",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}",
+          "host": [
+            "{{url}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "tj_token",
+      "value": ""
+    }
+  ]
+}

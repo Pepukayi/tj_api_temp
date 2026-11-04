@@ -10,6 +10,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\GoodsReceiptController;
 use App\Http\Controllers\StockTransferController;
+use App\Http\Controllers\PickingListController;
+use App\Http\Controllers\JobCardController;
 
 use App\Http\Controllers\Api\DimAreaController;
 use App\Http\Controllers\Api\DimCustomerController;
@@ -453,4 +455,24 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::apiResource('stock-transfers', StockTransferController::class)
         ->only(['index', 'store', 'show'])
         ->parameters(['stock-transfers' => 'stockTransfer']);
+
+    Route::get('pickers', [PickingListController::class, 'pickers']);
+    Route::get('orders/unpicked', [PickingListController::class, 'unpickedOrders']);
+
+    Route::post('picking-lists/{pickingList}/confirm', [PickingListController::class, 'confirm'])
+        ->whereNumber('pickingList');
+
+    Route::apiResource('picking-lists', PickingListController::class)
+        ->only(['index', 'store', 'show'])
+        ->parameters(['picking-lists' => 'pickingList']);
+
+    Route::post('job-cards/{jobCard}/status', [JobCardController::class, 'updateStatus'])
+        ->whereNumber('jobCard');
+
+    Route::post('job-cards/{jobCard}/email', [JobCardController::class, 'email'])
+        ->whereNumber('jobCard');
+
+    Route::apiResource('job-cards', JobCardController::class)
+        ->only(['index', 'store', 'show'])
+        ->parameters(['job-cards' => 'jobCard']);
 });
