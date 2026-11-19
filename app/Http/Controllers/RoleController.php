@@ -44,7 +44,10 @@ class RoleController extends Controller
         ]);
 
         Log::debug(__METHOD__ . ' - creating role', ['fields' => array_keys($data)]);
-        $role = Role::create(['name' => $data['name']]);
+        $role = Role::create([
+            'name' => $data['name'],
+            'guard_name' => $this->permissionGuard($data['permissions'] ?? []),
+        ]);
 
         if (! empty($data['permissions'])) {
             $role->syncPermissions($data['permissions']);
@@ -87,11 +90,35 @@ class RoleController extends Controller
         }
 
         if (array_key_exists('permissions', $data)) {
-            $role->syncPermissions($data['permissions'] ?? []);
+            $names = $data['permissions'] ?? [];
+            $guard = $this->permissionGuard($names);
+            if ($role->guard_name !== $guard) {
+                $role->guard_name = $guard;
+                $role->save();
+            }
+            $role->syncPermissions($names);
         }
 
         Log::debug(__METHOD__ . ' - updated role', ['role_id' => $role->id]);
-        return response()->json(['id' => $role->id, 'name' => $role->name]);
+        $role->load('permissions');
+
+        return response()->json([
+            'id' => $role->id,
+            'name' => $role->name,
+            'permissions' => $role->permissions->pluck('name'),
+        ]);
+    }
+
+    /**
+     * Permissions are stored on the application guard. A role created under
+     * another guard, such as sanctum, has to use that same guard before
+     * Spatie will attach the permission.
+     */
+    private function permissionGuard(array $names): string
+    {
+        $guard = Permission::query()->whereIn('name', $names)->value('guard_name');
+
+        return $guard ?: config('auth.defaults.guard');
     }
 
     public function destroy(Request $request, Role $role): JsonResponse

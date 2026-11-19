@@ -10,6 +10,7 @@ use App\Models\User;
 use Database\Seeders\RbacSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class RbacTest extends TestCase
@@ -46,5 +47,25 @@ class RbacTest extends TestCase
         $this->assertTrue($systemAdmin->can(PermissionName::PRODUCTS_CREATE->value));
         $this->assertTrue($systemAdmin->can(PermissionName::PRODUCTS_DELETE->value));
         $this->assertTrue($systemAdmin->can(PermissionName::PRODUCTS_CATEGORY_UPDATE->value));
+    }
+
+    public function test_a_sanctum_role_can_receive_an_existing_permission(): void
+    {
+        $this->seed(RbacSeeder::class);
+
+        $admin = User::factory()->create();
+        $admin->assignRole(RoleName::SYSTEM_ADMIN->value);
+        $role = Role::create(['name' => 'Stock Manager', 'guard_name' => 'sanctum']);
+
+        $this->actingAs($admin)
+            ->putJson("/api/rbac/roles/{$role->id}", [
+                'permissions' => [PermissionName::PRODUCTS_CREATE->value],
+            ])
+            ->assertOk()
+            ->assertJsonPath('permissions.0', PermissionName::PRODUCTS_CREATE->value);
+
+        $role->refresh();
+        $this->assertSame('web', $role->guard_name);
+        $this->assertTrue($role->hasPermissionTo(PermissionName::PRODUCTS_CREATE->value));
     }
 }
